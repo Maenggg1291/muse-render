@@ -47,7 +47,8 @@ const Scene: React.FC<{
   lit6: number;
   allLit: number;
   lamp: number;
-}> = ({ glow, silh, flick, approach, leave, lit8, lit7, lit6, allLit, lamp }) => {
+  cam: number;
+}> = ({ glow, silh, flick, approach, leave, lit8, lit7, lit6, allLit, lamp, cam }) => {
   const winOpacity = Math.max(0.1, glow * (1 - leave * 0.92), allLit * 0.95) * flick;
   const floors = [760, 980, 1200];
   const cols = [300, 430, 510, 780, 890];
@@ -73,7 +74,9 @@ const Scene: React.FC<{
         </clipPath>
       </defs>
 
-      <rect x="0" y="0" width="1080" height="1920" fill="url(#skyH)" />
+      <rect x="-120" y="0" width="1320" height="1920" fill="url(#skyH)" />
+      {/* LAPIS BELAKANG: langit, bintang, bulan — parallax lambat */}
+      <g transform={`translate(${cam * 0.25} ${cam * 0.04})`}>
       <Stars />
 
       {/* moon */}
@@ -94,15 +97,13 @@ const Scene: React.FC<{
         <path d="M-10 170 C 60 185, 105 175, 155 140" strokeWidth="11" />
       </g>
 
+      </g>
       {/* ground */}
-      <rect x="0" y="1480" width="1080" height="440" fill="#070c11" />
+      <rect x="-120" y="1480" width="1320" height="440" fill="#070c11" />
       <ellipse cx="620" cy="1518" rx="420" ry="30" fill="#000000" opacity="0.4" />
 
-      {/* lamp light cone */}
-      <polygon points="110,826 0,1502 330,1502" fill="url(#coneH)" opacity={lamp} />
-
-      {/* ======== OLD HOSPITAL ======== */}
-      <g>
+      {/* LAPIS TENGAH: gedung rumah sakit — parallax sedang */}
+      <g transform={`translate(${cam * 0.6} 0)`}>
         {/* main block */}
         <rect x="260" y="680" width="760" height="800" fill="#232e3c" />
         <rect x="260" y="680" width="760" height="800" fill="#ffffff" opacity="0.02" />
@@ -155,7 +156,7 @@ const Scene: React.FC<{
         {/* sequential bells: rooms 8, 7, 6 light up approaching */}
         {[[510, lit8, "8"], [430, lit7, "7"], [300, lit6, "6"]].map(([x, o, n]) => (
           <g key={String(n)}>
-            <rect x={Number(x)} y={760} width="80" height="140" fill="#f6c96d" opacity={Math.max(Number(o), allLit) * 0.92 * flick} />
+            <rect x={Number(x) + 7} y={767} width="66" height="126" fill="#f6c96d" opacity={Math.max(Number(o), allLit) * 0.92 * flick} />
             <rect x={Number(x)} y={760} width="80" height="140" fill="none" stroke="#0c1219" strokeWidth="6" />
             <line x1={Number(x) + 40} y1={760} x2={Number(x) + 40} y2={900} stroke="#0c1219" strokeWidth="5" />
             <text x={Number(x) + 40} y={748} textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="30" fontWeight="700" fill="#7d8ea1">{n}</text>
@@ -163,7 +164,7 @@ const Scene: React.FC<{
         ))}
         {/* all third-floor windows blaze at the end */}
         {[780, 890].map((x) => (
-          <rect key={x} x={x} y={760} width="80" height="140" fill="#f6c96d" opacity={allLit * 0.92 * flick} />
+          <rect key={x} x={x + 7} y={767} width="66" height="126" fill="#f6c96d" opacity={allLit * 0.92 * flick} />
         ))}
 
         {/* entrance */}
@@ -175,6 +176,9 @@ const Scene: React.FC<{
         <ellipse cx="675" cy="1492" rx="130" ry="18" fill="#ffd98c" opacity="0.08" />
       </g>
 
+      {/* LAPIS DEPAN: lampu jalan + pohon mati — parallax cepat */}
+      <g transform={`translate(${cam * 1.15} ${cam * 0.1})`}>
+      <polygon points="110,826 0,1502 330,1502" fill="url(#coneH)" opacity={lamp} />
       {/* lamp post (foreground, left) */}
       <rect x="104" y="826" width="12" height="664" fill="#0a0f15" />
       <path d="M110 832 C110 790 116 772 146 764" stroke="#0a0f15" strokeWidth="11" fill="none" strokeLinecap="round" />
@@ -190,6 +194,7 @@ const Scene: React.FC<{
         <path d="M1005 1280 C960 1220 930 1200 890 1190" strokeWidth="9" />
         <path d="M1002 1180 C1030 1120 1045 1090 1075 1060" strokeWidth="8" />
         <path d="M1000 1145 C970 1090 945 1065 905 1045" strokeWidth="7" />
+      </g>
       </g>
     </svg>
   );
@@ -244,7 +249,9 @@ export const BelKamar: React.FC = () => {
   const t = frame / FPS;
   const narTime = t - TITLE_FRAMES / FPS;
 
-  const zoom = interpolate(frame, [0, durationInFrames], [1.0, 1.15], clamp);
+  const zoom = interpolate(frame, [0, durationInFrames], [1.04, 1.16], clamp);
+  // kamera 2.5D: pan perlahan, tiap lapis bergerak beda kecepatan
+  const cam = interpolate(frame, [0, durationInFrames], [46, -46], clamp);
   // room nine already lit, dies as he turns around (~0.7s)
   const glow = 1;
   const flick = 0.94 + 0.06 * Math.sin(frame * 0.55) * Math.sin(frame * 0.13);
@@ -273,7 +280,7 @@ export const BelKamar: React.FC = () => {
           transformOrigin: "62% 48%",
         }}
       >
-        <Scene glow={glow} silh={silh} flick={flick} approach={approach} leave={leave} lit8={lit8} lit7={lit7} lit6={lit6} allLit={allLit} lamp={lamp} />
+        <Scene glow={glow} silh={silh} flick={flick} approach={approach} leave={leave} lit8={lit8} lit7={lit7} lit6={lit6} allLit={allLit} lamp={lamp} cam={cam} />
       </div>
 
       {/* dim during title */}
