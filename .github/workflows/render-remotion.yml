@@ -10,6 +10,14 @@ on:
         description: ID komposisi Remotion
         required: true
         default: RandomVidzzzShort24
+      entry:
+        description: Entry Remotion
+        required: false
+        default: src/index.jsx
+      frames:
+        description: Rentang frame opsional mis. 0-9410
+        required: false
+        default: ''
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -28,9 +36,12 @@ jobs:
         working-directory: ${{ inputs.proyek }}
         env:
           KOMPOSISI: ${{ inputs.komposisi }}
+          ENTRY: ${{ inputs.entry }}
+          FRAMES: ${{ inputs.frames }}
         run: |
           mkdir -p out
-          node node_modules/@remotion/cli/remotion-cli.js render src/index.jsx "$KOMPOSISI" out/final.mp4 --concurrency=4 --gl=angle --chromium-flags='{"enable-unsafe-swiftshader":true}'
+          EXTRA=""; if [ -n "$FRAMES" ]; then EXTRA="--frames=$FRAMES"; fi
+          node node_modules/@remotion/cli/remotion-cli.js render "$ENTRY" "$KOMPOSISI" out/final.mp4 --concurrency=4 --gl=angle --chromium-flags='{"enable-unsafe-swiftshader":true}' $EXTRA
           ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name -of default=noprint_wrappers=1 out/final.mp4
       - name: Unggah hasil
         uses: actions/upload-artifact@v4
