@@ -51,17 +51,15 @@ const Cam25: React.FC<{ frame: number; dur: number; kind: number; children: Reac
   );
 };
 
-// Transisi fade 13 frame seperti #24
-const fadeIO = (frame: number, dur: number, idx: number, last: number) => {
-  let o = 1;
-  if (idx > 0) {
-    o = Math.min(o, interpolate(frame, [0, 13], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
-  }
-  if (idx < last) {
-    o = Math.min(o, interpolate(frame, [dur - 13, dur], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
-  }
-  return o;
-};
+// Transisi crossfade silang 13 frame antar adegan (tanpa fade ke/dari hitam)
+const XFADE = 13;
+const sceneFadeIn = (frame: number, idx: number) =>
+  idx === 0
+    ? 1
+    : interpolate(frame, [-1, XFADE - 1], [0, 1], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+      });
 
 // Teks hook tampil selama audio (AUDIO_FRAMES[idx])
 const audioTextOpacity = (frame: number, audioFrames: number) => {
@@ -430,6 +428,7 @@ const KursiLegendaris: React.FC<{
   const height = width * (260 / 220);
   const rayRot = frame * 0.45;
   const glowPulse = 0.78 + 0.22 * Math.sin(frame * 0.11);
+  const haloId = `kursiGoldHalo-${React.useId().replace(/:/g, "")}`;
 
   return (
     <div
@@ -457,13 +456,13 @@ const KursiLegendaris: React.FC<{
           }}
         >
           <defs>
-            <radialGradient id="kursiGoldHalo" cx="50%" cy="50%" r="50%">
+            <radialGradient id={haloId} cx="50%" cy="50%" r="50%">
               <stop offset="0%" stopColor="#FFF59D" stopOpacity={strongRays ? 0.85 : 0.6} />
               <stop offset="52%" stopColor="#FFD54F" stopOpacity={strongRays ? 0.38 : 0.24} />
               <stop offset="100%" stopColor="#FFD54F" stopOpacity={0} />
             </radialGradient>
           </defs>
-          <circle cx={0} cy={12} r={strongRays ? 138 : 112} fill="url(#kursiGoldHalo)" opacity={glowPulse} />
+          <circle cx={0} cy={12} r={strongRays ? 138 : 112} fill={`url(#${haloId})`} opacity={glowPulse} />
           <g transform={`translate(0, 12) rotate(${rayRot})`} opacity={strongRays ? 0.52 * glowPulse : 0.3 * glowPulse}>
             {Array.from({ length: 12 }).map((_, i) => (
               <polygon
@@ -805,7 +804,7 @@ const Scene0: React.FC = () => {
   const chairPop = interpolate(f, [6, 24], [0.92, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   return (
-    <AbsoluteFill style={{ opacity: fadeIO(f, dur, 0, 6) }}>
+    <AbsoluteFill style={{ opacity: sceneFadeIn(f, 0) }}>
       <Cam25 frame={f} dur={dur} kind={0}>
         <RuangKeluarga frame={f} spotlightX={430} spotlightStrong />
 
@@ -868,7 +867,7 @@ const Scene1: React.FC = () => {
   const tagPop = interpolate(f, [24, 38], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   return (
-    <AbsoluteFill style={{ opacity: fadeIO(f, dur, 1, 6) }}>
+    <AbsoluteFill style={{ opacity: sceneFadeIn(f, 1) }}>
       <Cam25 frame={f} dur={dur} kind={1}>
         <RuangKeluarga frame={f} spotlightX={520} />
 
@@ -939,7 +938,7 @@ const Scene2: React.FC = () => {
   const emakShake = Math.sin(f * 0.45) * 1.6;
 
   return (
-    <AbsoluteFill style={{ opacity: fadeIO(f, dur, 2, 6) }}>
+    <AbsoluteFill style={{ opacity: sceneFadeIn(f, 2) }}>
       <Cam25 frame={f} dur={dur} kind={2}>
         <RuangKeluarga frame={f} spotlightX={430} />
 
@@ -1007,7 +1006,7 @@ const Scene3: React.FC = () => {
   const yawnPop = interpolate(f, [14, 30], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   return (
-    <AbsoluteFill style={{ opacity: fadeIO(f, dur, 3, 6) }}>
+    <AbsoluteFill style={{ opacity: sceneFadeIn(f, 3) }}>
       <Cam25 frame={f} dur={dur} kind={3}>
         <RuangKeluarga frame={f} spotlightX={564} spotlightStrong />
 
@@ -1098,7 +1097,7 @@ const Scene4: React.FC = () => {
   const heartBob = Math.sin(f * 0.12) * 5;
 
   return (
-    <AbsoluteFill style={{ opacity: fadeIO(f, dur, 4, 6) }}>
+    <AbsoluteFill style={{ opacity: sceneFadeIn(f, 4) }}>
       <Cam25 frame={f} dur={dur} kind={4}>
         <RuangKeluarga frame={f} spotlightX={564} spotlightStrong />
 
@@ -1138,7 +1137,7 @@ const Scene5: React.FC = () => {
   const pointPop = interpolate(f, [8, 20], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   return (
-    <AbsoluteFill style={{ opacity: fadeIO(f, dur, 5, 6) }}>
+    <AbsoluteFill style={{ opacity: sceneFadeIn(f, 5) }}>
       <Cam25 frame={f} dur={dur} kind={5}>
         <RuangKeluarga frame={f} spotlightX={420} />
 
@@ -1224,7 +1223,7 @@ const Scene6: React.FC = () => {
   const wobble = 5 + Math.sin(f * 0.22) * 7.5;
 
   return (
-    <AbsoluteFill style={{ opacity: fadeIO(f, dur, 6, 6) }}>
+    <AbsoluteFill style={{ opacity: sceneFadeIn(f, 6) }}>
       <Cam25 frame={f} dur={dur} kind={6}>
         <RuangKeluarga frame={f} spotlightX={268} spotlightStrong />
 
@@ -1330,23 +1329,23 @@ const Scene6: React.FC = () => {
 
 // ---------- MAIN ----------
 export const KomediKursi: React.FC = () => (
-  <AbsoluteFill style={{ background: "#26160A" }}>
-    <Sequence from={STARTS[0]} durationInFrames={DURS[0]}>
+  <AbsoluteFill style={{ background: "#FFE6B8" }}>
+    <Sequence from={STARTS[0]} durationInFrames={DURS[0] + XFADE - 1}>
       <Scene0 />
     </Sequence>
-    <Sequence from={STARTS[1]} durationInFrames={DURS[1]}>
+    <Sequence from={STARTS[1]} durationInFrames={DURS[1] + XFADE - 1}>
       <Scene1 />
     </Sequence>
-    <Sequence from={STARTS[2]} durationInFrames={DURS[2]}>
+    <Sequence from={STARTS[2]} durationInFrames={DURS[2] + XFADE - 1}>
       <Scene2 />
     </Sequence>
-    <Sequence from={STARTS[3]} durationInFrames={DURS[3]}>
+    <Sequence from={STARTS[3]} durationInFrames={DURS[3] + XFADE - 1}>
       <Scene3 />
     </Sequence>
-    <Sequence from={STARTS[4]} durationInFrames={DURS[4]}>
+    <Sequence from={STARTS[4]} durationInFrames={DURS[4] + XFADE - 1}>
       <Scene4 />
     </Sequence>
-    <Sequence from={STARTS[5]} durationInFrames={DURS[5]}>
+    <Sequence from={STARTS[5]} durationInFrames={DURS[5] + XFADE - 1}>
       <Scene5 />
     </Sequence>
     <Sequence from={STARTS[6]} durationInFrames={DURS[6]}>
