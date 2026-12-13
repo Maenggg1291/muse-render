@@ -1,0 +1,31 @@
+name: render-uji
+on:
+  workflow_dispatch:
+    inputs:
+      bahan_url:
+        description: URL bahan publik (boleh kosong)
+        required: false
+        default: ""
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Pasang ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Unduh bahan bila ada
+        if: inputs.bahan_url != ''
+        env:
+          BAHAN_URL: ${{ inputs.bahan_url }}
+        run: mkdir -p bahan out && curl -L --fail -o bahan/bahan.bin "$BAHAN_URL"
+      - name: Render video uji 5 detik 1080x1920
+        run: |
+          mkdir -p out
+          ffmpeg -y -f lavfi -i testsrc2=size=1080x1920:rate=30:duration=5 -f lavfi -i sine=frequency=440:duration=5 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest out/video.mp4
+          ls -la out/
+      - name: Unggah hasil
+        uses: actions/upload-artifact@v4
+        with:
+          name: hasil-render
+          path: out/
+          retention-days: 7
