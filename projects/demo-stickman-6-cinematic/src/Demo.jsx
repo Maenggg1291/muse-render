@@ -112,17 +112,17 @@ const Bara = ({
   // Leg joint coordinates (origin 0,0 = waist/hip)
   const hipY = 24;
   // Back leg
-  const bKneeX = pose === 'climb' ? -8 + oppStride * 20 : -9;
-  const bKneeY = pose === 'climb' ? 56 - backLift * 18 : 66;
-  const bFootX = pose === 'climb' ? -18 + oppStride * 30 : -11;
-  const bFootY = pose === 'climb' ? 98 - backLift * 28 : 106;
+  const bKneeX = pose === 'climb' ? -8 + oppStride * 18 : -9;
+  const bKneeY = pose === 'climb' ? 56 - oppStride * 10 - backLift * 18 : 66;
+  const bFootX = pose === 'climb' ? -14 + oppStride * 26 : -11;
+  const bFootY = pose === 'climb' ? 96 - oppStride * 15 - backLift * 24 : 106;
   const bBootRot = pose === 'climb' ? -8 + backLift * 24 : 0;
 
   // Front leg
-  const fKneeX = pose === 'climb' ? 12 + stride * 22 : 10;
-  const fKneeY = pose === 'climb' ? 56 - frontLift * 20 : 66;
-  const fFootX = pose === 'climb' ? 8 + stride * 32 : 12;
-  const fFootY = pose === 'climb' ? 98 - frontLift * 30 : 106;
+  const fKneeX = pose === 'climb' ? 10 + stride * 18 : 10;
+  const fKneeY = pose === 'climb' ? 56 - stride * 10 - frontLift * 18 : 66;
+  const fFootX = pose === 'climb' ? 6 + stride * 28 : 12;
+  const fFootY = pose === 'climb' ? 96 - stride * 15 - frontLift * 24 : 106;
   const fBootRot = pose === 'climb' ? -6 + frontLift * 22 : 0;
 
   // Back arm
@@ -1355,7 +1355,7 @@ const LighthouseScene = ({ mode = 'storm' }) => {
 
             {/* Gallery Corbel / Balcony Deck */}
             <path
-              d="M 444 456 L 528 456 L 536 440 L 436 440 Z"
+              d="M 440 456 L 532 456 L 546 440 L 426 440 Z"
               fill="#2B374E"
               stroke={PALETTE.ink}
               strokeWidth="4.2"
@@ -1410,24 +1410,24 @@ const LighthouseScene = ({ mode = 'storm' }) => {
             {/* C01 Bara visible on the lighthouse balcony in Shot 3 (waving once then still) */}
             {isDawn && (
               <Bara
-                x={447}
-                y={417}
-                scale={0.185}
+                x={440}
+                y={404}
+                scale={0.3}
                 facing={-1}
                 expression="relieved"
                 pose={baraPose}
                 wavePhase={baraWavePhase}
                 windPhase={lt * 5.2}
-                amberRim={0.8}
+                amberRim={0.85}
                 idPrefix="lh-bara"
               />
             )}
 
             {/* Iron Balcony Railing (drawn in front of Bara's legs) */}
             <g stroke={PALETTE.ink} strokeWidth="3.2" strokeLinecap="round">
-              <line x1="435" y1="422" x2="537" y2="422" />
-              {[438, 452, 466, 480, 494, 508, 522, 535].map((rx) => (
-                <line key={rx} x1={rx} y1="422" x2={rx} y2="440" />
+              <line x1="425" y1="421" x2="547" y2="421" />
+              {[428, 443, 458, 473, 488, 503, 518, 533, 544].map((rx) => (
+                <line key={rx} x1={rx} y1="421" x2={rx} y2="440" />
               ))}
             </g>
           </g>
@@ -1525,11 +1525,24 @@ const StairScene = () => {
   const { fps } = useVideoConfig();
   const lt = localFrame / fps;
 
-  // Energetic climbing cadence: ~2.75 steps per second
+  // Energetic climbing cadence: ~2.75 steps per second along diagonal flight
   const stepsPerSec = 2.75;
-  const stepRise = 74;
-  const scrollY = lt * stepsPerSec * stepRise;
-  const walkPhase = lt * stepsPerSec * Math.PI;
+  const stepProgress = lt * stepsPerSec;
+  const stepFrac = stepProgress - Math.floor(stepProgress);
+  const stepIndexBase = Math.floor(stepProgress);
+  const walkPhase = stepProgress * Math.PI;
+
+  // Diagonal ascending stone stair geometry (lower-left -> upper-right)
+  const runX = 82;
+  const riseY = 44;
+  const depthX = 116;
+  const depthY = 40;
+  const anchorX = 332;
+  const anchorY = 718;
+  const stairSlope = -riseY / runX; // ~ -0.537 (ascending right-up)
+
+  // Vertical wall/column scroll matched to climb rate
+  const verticalScroll = stepProgress * riseY;
 
   // Occasional upward glances toward top of tower
   const glance1 = interpolate(lt, [0.75, 1.05, 1.38, 1.65], [0, 1, 1, 0], {
@@ -1543,28 +1556,53 @@ const StairScene = () => {
   const lookUp = Math.max(glance1, glance2);
 
   // Subtle organic tracking camera micro-sway
-  const camSwayX = Math.sin(lt * 1.9) * 5;
-  const camSwayY = Math.sin(walkPhase * 2) * 3.5;
+  const camSwayX = Math.sin(lt * 1.9) * 4.5;
+  const camSwayY = Math.sin(walkPhase * 2) * 3.0;
 
-  // Bara position in center-safe area (never exits frame, clear of top label & bottom captions)
-  const baraScale = 1.36;
-  const baraX = 296;
-  const baraY = 588;
+  // Bara centered in frame, physically stepping on the diagonal stone treads
+  const baraScale = 1.32;
+  const baraX = 342;
+  const baraY = 582;
+
+  // Exact local -> world helper mirroring Bara's body lean & bob for lantern + boot shadows
+  const localBodyBob = -Math.abs(Math.sin(walkPhase)) * 8;
+  const bodyLeanDeg = 9 + Math.sin(walkPhase * 2) * 2.2;
+  const leanRad = (bodyLeanDeg * Math.PI) / 180;
+  const cosL = Math.cos(leanRad);
+  const sinL = Math.sin(leanRad);
+  const toWorld = (lx, ly) => {
+    const dy = ly - 20;
+    const rx = lx * cosL - dy * sinL;
+    const ry = lx * sinL + dy * cosL + 20;
+    return {
+      x: baraX + rx * baraScale,
+      y: baraY + (localBodyBob + ry) * baraScale,
+    };
+  };
 
   // Swinging lantern angle & exact world center of lantern flame for lighting pool
   const lanternSwing = Math.sin(walkPhase - 0.7) * 14 + Math.cos(lt * 4.2) * 2.5;
-  const bodyLeanDeg = 9 + Math.sin(walkPhase * 2) * 2.2;
   const totalLanternRad = ((lanternSwing + bodyLeanDeg) * Math.PI) / 180;
-  const bodyBob = -Math.abs(Math.sin(walkPhase)) * 8 * baraScale;
-  const reachBob = Math.sin(walkPhase) * 5 * baraScale;
-  const handWorldX = baraX + 69 * baraScale;
-  const handWorldY = baraY + bodyBob - 10 * baraScale + reachBob;
-  const lightX = handWorldX - Math.sin(totalLanternRad) * 42;
-  const lightY = handWorldY + Math.cos(totalLanternRad) * 42;
+  const reachBobLocal = Math.sin(walkPhase) * 5;
+  const handWorld = toWorld(64, -20 + reachBobLocal);
+  const lightX = handWorld.x - Math.sin(totalLanternRad) * 38 * baraScale;
+  const lightY = handWorld.y + Math.cos(totalLanternRad) * 38 * baraScale;
   const flicker = 0.94 + Math.sin(lt * 19.3) * 0.035 + Math.cos(lt * 11.7) * 0.025;
 
-  // Stone wall courses scrolling downward (slight parallax vs stairs)
-  const wallScroll = scrollY * 0.88;
+  // Boot world coordinates for grounded contact shadows on the stone treads
+  const stride = Math.sin(walkPhase);
+  const oppStride = Math.sin(walkPhase + Math.PI);
+  const frontLift = Math.max(0, Math.cos(walkPhase));
+  const backLift = Math.max(0, Math.cos(walkPhase + Math.PI));
+  const bFootXLocal = -14 + oppStride * 26;
+  const bFootYLocal = 96 - oppStride * 15 - backLift * 24;
+  const fFootXLocal = 6 + stride * 28;
+  const fFootYLocal = 96 - stride * 15 - frontLift * 24;
+  const bBootWorld = toWorld(bFootXLocal + 5, bFootYLocal + 14);
+  const fBootWorld = toWorld(fFootXLocal + 5, fFootYLocal + 14);
+
+  // Curved back stone wall courses scrolling downward
+  const wallScroll = verticalScroll * 0.92;
   const courseH = 68;
   const firstCourse = Math.floor(-wallScroll / courseH) - 2;
   const stoneCourses = [];
@@ -1575,39 +1613,83 @@ const StairScene = () => {
     stoneCourses.push({ c, cy, isAlt });
   }
 
-  // Round porthole windows passing downward periodically
-  const windowSpacing = 440;
-  const firstWin = Math.floor(-wallScroll / windowSpacing) - 1;
-  const portholes = [];
-  for (let w = firstWin; w < firstWin + 6; w++) {
-    const wy = w * windowSpacing + wallScroll + 140;
-    if (wy < -120 || wy > 1400) continue;
-    const wx = ((w % 2) + 2) % 2 === 0 ? 182 : 348;
-    portholes.push({ id: w, x: wx, y: wy });
+  // Foggy/misty round porthole windows passing clearly on the exposed upper-left wall
+  const portholeConfigs = [
+    { id: 'win-1', x: 204, baseY: 255 },
+    { id: 'win-2', x: 252, baseY: -205 },
+  ];
+  const portholes = portholeConfigs
+    .map((cfg) => ({
+      id: cfg.id,
+      x: cfg.x,
+      y: cfg.baseY + wallScroll,
+    }))
+    .filter((w) => w.y > -110 && w.y < 760);
+
+  // Diagonal stone steps ascending from lower-left (x ~ 58) up-right to central column (x ~ 548)
+  const diagSteps = [];
+  for (let k = -6; k <= 5; k++) {
+    const stepOff = k - stepFrac;
+    const cx = anchorX + stepOff * runX;
+    const cy = anchorY - stepOff * riseY;
+    const sx = cx + depthX * 0.5;
+    const sy = cy + depthY * 0.5;
+    const distToLight = Math.hypot(cx - lightX, cy - lightY);
+    const warmFactor = clamp01(1 - distToLight / 410);
+    diagSteps.push({
+      id: stepIndexBase + k,
+      k,
+      cx,
+      cy,
+      sx,
+      sy,
+      warmFactor,
+    });
   }
 
-  // Spiral steps radiating from central stone column (x = 532) to left curved wall (x = 76)
-  const firstStep = Math.floor(-scrollY / stepRise) - 3;
-  const steps = [];
-  for (let s = firstStep; s < firstStep + 23; s++) {
-    const sy = s * stepRise + scrollY;
-    if (sy < -100 || sy > 1380) continue;
-    // Spiral perspective curve: subtle wave so steps read as wrapping around the column
-    const distFromCenter = (sy - 620) / 640;
-    const tiltSlope = 38 + distFromCenter * 12;
-    const distToLight = Math.hypot(310 - lightX, sy - lightY);
-    const warmFactor = clamp01(1 - distToLight / 440);
-    steps.push({ s, sy, tiltSlope, warmFactor });
+  // Build continuous sawtooth stone stair underside mass path
+  let soffitPath = '';
+  if (diagSteps.length > 0) {
+    const first = diagSteps[0];
+    soffitPath = `M ${first.sx - runX} ${first.sy + riseY}`;
+    for (let i = 0; i < diagSteps.length; i++) {
+      const st = diagSteps[i];
+      soffitPath += ` L ${st.sx} ${st.sy + riseY} L ${st.sx} ${st.sy} L ${st.sx + runX} ${st.sy}`;
+    }
+    const last = diagSteps[diagSteps.length - 1];
+    soffitPath += ` L ${last.sx + runX} 1360 L -40 1360 Z`;
   }
 
-  // Central stone column mortar bands
-  const colRingH = 74;
-  const firstColRing = Math.floor(-scrollY / colRingH) - 2;
+  // Back-side spiral steps visible wrapping behind the right side of the central column
+  const colStepH = 56;
+  const firstBackStep = Math.floor(-verticalScroll / colStepH) - 2;
+  const backSpiralSteps = [];
+  for (let b = firstBackStep; b < firstBackStep + 26; b++) {
+    const by = b * colStepH + verticalScroll;
+    if (by < -80 || by > 1360) continue;
+    backSpiralSteps.push({ b, by });
+  }
+
+  // Central spiral stone column mortar rings scrolling down
+  const colRingH = 72;
+  const firstColRing = Math.floor(-verticalScroll / colRingH) - 2;
   const colRings = [];
   for (let r = firstColRing; r < firstColRing + 22; r++) {
-    const ry = r * colRingH + scrollY;
+    const ry = r * colRingH + verticalScroll;
     if (ry < -80 || ry > 1360) continue;
     colRings.push({ r, ry });
+  }
+
+  // Handrail mounting brackets scrolling diagonally down-left along back wall
+  const bracketSpacing = runX * 2;
+  const bracketShift = (stepProgress * runX) % bracketSpacing;
+  const railBrackets = [];
+  for (let i = -2; i <= 5; i++) {
+    const bx = 100 + i * bracketSpacing - bracketShift;
+    const by = anchorY - 122 + (bx - anchorX) * stairSlope;
+    if (bx >= 50 && bx <= 548) {
+      railBrackets.push({ i, bx, by });
+    }
   }
 
   // Subtle dust/wind motes drifting in the warm lantern pool
@@ -1616,9 +1698,9 @@ const StairScene = () => {
     const rx = hash01(m * 19 + 5);
     const ry = hash01(m * 37 + 13);
     const mx = lightX + (rx - 0.5) * 320 + Math.sin(lt * 2.2 + m) * 18;
-    const my = ((ry * 520 + scrollY * 0.45) % 520) + (lightY - 260);
+    const my = ((ry * 520 + verticalScroll * 0.5) % 520) + (lightY - 260);
     const d = Math.hypot(mx - lightX, my - lightY);
-    const op = clamp01(1 - d / 230) * 0.55;
+    const op = clamp01(1 - d / 240) * 0.52;
     if (op > 0.04) {
       motes.push(
         <circle
@@ -1650,44 +1732,63 @@ const StairScene = () => {
             id="st-lantern-pool"
             cx={lightX}
             cy={lightY}
-            r={395 * flicker}
+            r={415 * flicker}
             gradientUnits="userSpaceOnUse"
           >
-            <stop offset="0%" stopColor={PALETTE.amberHot} stopOpacity="0.62" />
-            <stop offset="22%" stopColor={PALETTE.amber} stopOpacity="0.40" />
-            <stop offset="52%" stopColor={PALETTE.amberDeep} stopOpacity="0.16" />
+            <stop offset="0%" stopColor={PALETTE.amberHot} stopOpacity="0.60" />
+            <stop offset="24%" stopColor={PALETTE.amber} stopOpacity="0.38" />
+            <stop offset="56%" stopColor={PALETTE.amberDeep} stopOpacity="0.16" />
             <stop offset="100%" stopColor={PALETTE.indigoDeep} stopOpacity="0" />
           </radialGradient>
 
-          {/* Darkness mask outside lantern pool (lighting ONLY from Bara's lantern) */}
+          {/* Darkness mask outside lantern pool (lighting primarily from Bara's lantern) */}
           <radialGradient
             id="st-dark-vignette"
             cx={lightX}
             cy={lightY}
-            r={470 * flicker}
+            r={510 * flicker}
             gradientUnits="userSpaceOnUse"
           >
             <stop offset="0%" stopColor="#070C17" stopOpacity="0" />
-            <stop offset="44%" stopColor="#080F1E" stopOpacity="0.18" />
-            <stop offset="76%" stopColor="#070D1A" stopOpacity="0.68" />
-            <stop offset="100%" stopColor="#050912" stopOpacity="0.92" />
+            <stop offset="44%" stopColor="#080F1E" stopOpacity="0.14" />
+            <stop offset="76%" stopColor="#070D1A" stopOpacity="0.62" />
+            <stop offset="100%" stopColor="#050912" stopOpacity="0.90" />
           </radialGradient>
 
           {/* Curved inner stone cylinder shading */}
           <linearGradient id="st-inner-wall" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0%" stopColor="#0F182B" />
-            <stop offset="26%" stopColor="#1D2C48" />
-            <stop offset="68%" stopColor="#1A2842" />
-            <stop offset="100%" stopColor="#0C1324" />
+            <stop offset="28%" stopColor="#1D2D4A" />
+            <stop offset="72%" stopColor="#192742" />
+            <stop offset="100%" stopColor="#0B1222" />
           </linearGradient>
 
-          {/* Central column cylindrical shading */}
+          {/* Central spiral stone column cylindrical shading */}
           <linearGradient id="st-column-grad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#3B455B" />
-            <stop offset="30%" stopColor="#26344E" />
-            <stop offset="72%" stopColor="#152035" />
-            <stop offset="100%" stopColor="#0C1322" />
+            <stop offset="0%" stopColor="#464E63" />
+            <stop offset="26%" stopColor="#2B3954" />
+            <stop offset="68%" stopColor="#162137" />
+            <stop offset="100%" stopColor="#0B111F" />
           </linearGradient>
+
+          {/* Foggy porthole condensation mist gradient */}
+          <radialGradient id="st-window-mist" cx="42%" cy="38%" r="60%">
+            <stop offset="0%" stopColor="#3B6284" stopOpacity="0.68" />
+            <stop offset="55%" stopColor="#223F60" stopOpacity="0.52" />
+            <stop offset="100%" stopColor="#A9C5CC" stopOpacity="0.48" />
+          </radialGradient>
+
+          {/* Stair under-structure shadow gradient */}
+          <linearGradient id="st-soffit-grad" x1="0" y1="0" x2="0.4" y2="1">
+            <stop offset="0%" stopColor="#162136" />
+            <stop offset="35%" stopColor="#0D1424" />
+            <stop offset="100%" stopColor="#070B14" />
+          </linearGradient>
+
+          {/* Clip main diagonal stair flight neatly between left cutaway wall & central column */}
+          <clipPath id="st-flight-clip">
+            <rect x="58" y="-40" width="490" height="1360" />
+          </clipPath>
 
           {/* Subtle stone brush grain */}
           <pattern id="st-grain" width="18" height="18" patternUnits="userSpaceOnUse">
@@ -1701,18 +1802,17 @@ const StairScene = () => {
         </defs>
 
         {/* 1. Curved Interior Stone Back Wall */}
-        <rect x="46" y="-40" width="628" height="1360" fill="url(#st-inner-wall)" />
+        <rect x="52" y="-40" width="618" height="1360" fill="url(#st-inner-wall)" />
 
         {/* Scrolling curved stone brick courses */}
-        <g stroke={PALETTE.ink} strokeWidth="2.8" fill="none" opacity="0.58">
+        <g stroke={PALETTE.ink} strokeWidth="2.6" fill="none" opacity="0.54">
           {stoneCourses.map(({ c, cy, isAlt }) => {
             const offset = isAlt ? 56 : 0;
             return (
               <g key={c}>
-                {/* Gently arched horizontal mortar line for curved cylinder illusion */}
-                <path d={`M 54 ${cy + 10} Q 360 ${cy - 14} 666 ${cy + 10}`} />
-                {[110, 224, 342, 460, 574].map((vx, i) => {
-                  const xPos = vx + offset - (vx + offset > 630 ? 560 : 0);
+                <path d={`M 56 ${cy + 10} Q 340 ${cy - 14} 664 ${cy + 10}`} />
+                {[108, 220, 336, 452, 562].map((vx, i) => {
+                  const xPos = vx + offset - (vx + offset > 618 ? 550 : 0);
                   const shadeTone = hash01(c * 13 + i * 7) > 0.55;
                   return (
                     <g key={i}>
@@ -1720,7 +1820,7 @@ const StairScene = () => {
                         <rect
                           x={xPos + 3}
                           y={cy + 3}
-                          width="98"
+                          width="96"
                           height={courseH - 8}
                           fill="#121C31"
                           opacity="0.28"
@@ -1736,113 +1836,217 @@ const StairScene = () => {
           })}
         </g>
 
-        {/* 2. Small Round Porthole Windows with Rain Streaks & Condensation */}
+        {/* 2. Foggy/Misty Round Porthole Windows Passing on Exposed Upper-Left Wall */}
         {portholes.map((win) => (
           <g key={win.id} transform={`translate(${win.x}, ${win.y})`}>
+            {/* Subtle cool stormy ambient halo around misty porthole */}
+            <circle cx="0" cy="0" r="66" fill="#3B6284" opacity="0.16" />
             {/* Deep stone reveal recess */}
-            <circle cx="0" cy="0" r="46" fill="#0E1627" stroke={PALETTE.ink} strokeWidth="4.5" />
-            {/* Stormy indigo night glass */}
-            <circle cx="0" cy="0" r="34" fill="#162A48" stroke={PALETTE.ink} strokeWidth="3.5" />
-            {/* Subtle misty cold blue condensation glow */}
-            <circle cx="-6" cy="-6" r="24" fill="#2A4A6B" opacity="0.38" />
-            {/* Diagonal rain streaks on glass */}
-            <g stroke={PALETTE.foam} strokeWidth="2" strokeLinecap="round" opacity="0.65">
-              <line x1="-12" y1="-20" x2="-19" y2="2" />
-              <line x1="6" y1="-22" x2="-3" y2="6" />
-              <line x1="18" y1="-10" x2="10" y2="14" />
-              <line x1="-2" y1="6" x2="-8" y2="22" />
+            <circle cx="0" cy="0" r="48" fill="#0E1729" stroke={PALETTE.ink} strokeWidth="4.5" />
+            <circle cx="3" cy="3" r="41" fill="#182741" opacity="0.7" />
+            {/* Stormy indigo-teal glass */}
+            <circle cx="0" cy="0" r="36" fill="#18304F" stroke={PALETTE.ink} strokeWidth="3.5" />
+            {/* Foggy condensation layer & misty rim */}
+            <circle cx="0" cy="0" r="35" fill="url(#st-window-mist)" />
+            <ellipse cx="-10" cy="-12" rx="19" ry="13" fill={PALETTE.foamSoft} opacity="0.26" />
+            <ellipse cx="12" cy="14" rx="16" ry="10" fill={PALETTE.foam} opacity="0.20" />
+            {/* Diagonal storm rain streaks & droplets on outside of glass */}
+            <g stroke={PALETTE.foam} strokeWidth="2.1" strokeLinecap="round" opacity="0.72">
+              <line x1="-13" y1="-22" x2="-21" y2="2" />
+              <line x1="6" y1="-24" x2="-4" y2="7" />
+              <line x1="20" y1="-11" x2="11" y2="15" />
+              <line x1="-3" y1="6" x2="-10" y2="24" />
             </g>
             {/* Round iron cross mullions */}
-            <line x1="-34" y1="0" x2="34" y2="0" stroke={PALETTE.ink} strokeWidth="3.2" />
-            <line x1="0" y1="-34" x2="0" y2="34" stroke={PALETTE.ink} strokeWidth="3.2" />
-            <circle cx="0" cy="0" r="34" fill="none" stroke={PALETTE.ink} strokeWidth="4" />
+            <line x1="-36" y1="0" x2="36" y2="0" stroke={PALETTE.ink} strokeWidth="3.4" />
+            <line x1="0" y1="-36" x2="0" y2="36" stroke={PALETTE.ink} strokeWidth="3.4" />
+            <circle cx="0" cy="0" r="36" fill="none" stroke={PALETTE.ink} strokeWidth="4.2" />
           </g>
         ))}
 
-        {/* 3. Back Spiral Steps Curving Behind Central Column */}
-        <g opacity="0.62">
-          {steps.map(({ s, sy }) => (
+        {/* 3. Diagonal Wall Handrail Mounted on Back Stone Wall (Parallel to Ascending Stairs) */}
+        <g>
+          {railBrackets.map(({ i, bx, by }) => (
+            <g key={i}>
+              <circle cx={bx} cy={by + 10} r="5.5" fill="#232A38" stroke={PALETTE.ink} strokeWidth="2.8" />
+              <line
+                x1={bx}
+                y1={by + 10}
+                x2={bx}
+                y2={by}
+                stroke={PALETTE.ink}
+                strokeWidth="4"
+                strokeLinecap="round"
+              />
+            </g>
+          ))}
+          <line
+            x1="56"
+            y1={anchorY - 122 + (56 - anchorX) * stairSlope}
+            x2="550"
+            y2={anchorY - 122 + (550 - anchorX) * stairSlope}
+            stroke={PALETTE.ink}
+            strokeWidth="10"
+            strokeLinecap="round"
+          />
+          <line
+            x1="56"
+            y1={anchorY - 122 + (56 - anchorX) * stairSlope}
+            x2="550"
+            y2={anchorY - 122 + (550 - anchorX) * stairSlope}
+            stroke="#51463E"
+            strokeWidth="5"
+            strokeLinecap="round"
+          />
+        </g>
+
+        {/* 4. Dark Stairwell Void & Back Spiral Steps Wrapping Behind Central Column (Right Side) */}
+        <rect x="620" y="-40" width="52" height="1360" fill="#090E1B" />
+        <g opacity="0.72">
+          {backSpiralSteps.map(({ b, by }) => (
             <path
-              key={`back-${s}`}
-              d={`M 594 ${sy - 26} L 664 ${sy - 8} L 664 ${sy + 18} L 594 ${sy} Z`}
-              fill="#111A2D"
+              key={`back-${b}`}
+              d={`M 624 ${by - 18} L 672 ${by - 4} L 672 ${by + 20} L 624 ${by + 6} Z`}
+              fill="#141F35"
               stroke={PALETTE.ink}
               strokeWidth="3.2"
             />
           ))}
         </g>
 
-        {/* 4. Central Vertical Stone Column */}
+        {/* 5. Central Vertical Spiral Stone Column (Visible on Right Side) */}
         <g>
           <rect
-            x="484"
+            x="544"
             y="-40"
-            width="124"
+            width="90"
             height="1360"
             fill="url(#st-column-grad)"
             stroke={PALETTE.ink}
             strokeWidth="5"
           />
-          {/* Warm amber bounce along left face of central column near lantern */}
+          {/* Warm amber lantern bounce along left edge of central column */}
           <ellipse
-            cx="488"
+            cx="548"
             cy={lightY}
-            rx="38"
-            ry="230"
+            rx="34"
+            ry="245"
             fill={PALETTE.amber}
-            opacity="0.22"
+            opacity="0.28"
           />
-          {/* Column curved mortar seams scrolling down */}
+          {/* Column curved stone drum mortar rings scrolling down */}
           {colRings.map(({ r, ry }) => (
             <path
               key={r}
-              d={`M 484 ${ry} Q 546 ${ry + 12} 608 ${ry}`}
+              d={`M 544 ${ry} Q 589 ${ry + 11} 634 ${ry}`}
               fill="none"
               stroke={PALETTE.ink}
               strokeWidth="3"
-              opacity="0.65"
+              opacity="0.68"
             />
           ))}
-          <rect x="484" y="-40" width="124" height="1360" fill="url(#st-grain)" />
+          <rect x="544" y="-40" width="90" height="1360" fill="url(#st-grain)" />
+          {/* Re-stroke column edges crisp */}
+          <line x1="544" y1="-40" x2="544" y2="1320" stroke={PALETTE.ink} strokeWidth="5" />
+          <line x1="634" y1="-40" x2="634" y2="1320" stroke={PALETTE.ink} strokeWidth="5" />
         </g>
 
-        {/* 5. Front Ascending Spiral Stone Steps (wrapping from central column to left wall) */}
-        <g>
-          {steps.map(({ s, sy, tiltSlope, warmFactor }) => {
-            const leftY = sy + tiltSlope;
-            const rightY = sy;
-            const treadFill = mixHex('#23324D', '#5F4B3B', warmFactor * 0.72);
-            const riserFill = mixHex('#141E33', '#2F2728', warmFactor * 0.55);
+        {/* 6. Ascending Diagonal Stone Steps (3/4 Perspective: Bright Lit Top Treads + Dark Vertical Risers) */}
+        <g clipPath="url(#st-flight-clip)">
+          {/* Solid dark stone stair soffit / underside mass beneath the sawtooth profile */}
+          <path
+            d={soffitPath}
+            fill="url(#st-soffit-grad)"
+            stroke={PALETTE.ink}
+            strokeWidth="4.5"
+            strokeLinejoin="round"
+          />
+          {/* Subtle diagonal stone stringer highlight under sawtooth edge */}
+          <line
+            x1="56"
+            y1={anchorY + 86 + (56 - anchorX) * stairSlope}
+            x2="552"
+            y2={anchorY + 86 + (552 - anchorX) * stairSlope}
+            stroke="#1F2E49"
+            strokeWidth="3.2"
+            opacity="0.6"
+          />
+          <path d={soffitPath} fill="url(#st-grain)" opacity="0.8" />
+
+          {/* Individual 3/4 stone steps drawn from highest (back) to lowest (front) */}
+          {[...diagSteps].reverse().map(({ id, sx, sy, warmFactor }) => {
+            // Bright warm-lit stone top tread vs deep shadowed vertical riser
+            const treadFill = mixHex('#2D4061', '#9E7347', warmFactor * 0.88);
+            const riserFill = mixHex('#10192B', '#272026', warmFactor * 0.45);
+            const sideFill = mixHex('#141F35', '#34292B', warmFactor * 0.35);
+
+            // Tread parallelogram corners (nosing at front-left -> meets next riser at right)
+            const flX = sx;
+            const flY = sy;
+            const frX = sx + runX;
+            const frY = sy;
+            const brX = frX - depthX;
+            const brY = frY - depthY;
+            const blX = flX - depthX;
+            const blY = flY - depthY;
+
+            // Vertical riser of THIS step dropping down from front-left/back-left edge
+            const risBotFrontY = flY + riseY;
+            const risBotBackY = blY + riseY;
 
             return (
-              <g key={s}>
-                {/* Stone step top tread (fanning wider at outer wall, narrower at column) */}
+              <g key={id}>
+                {/* Dark vertical riser face (facing left toward lower stairs) */}
                 <path
-                  d={`M 68 ${leftY} L 494 ${rightY} L 494 ${rightY + 20} L 68 ${leftY + 34} Z`}
-                  fill={treadFill}
-                  stroke={PALETTE.ink}
-                  strokeWidth="4"
-                  strokeLinejoin="round"
-                />
-                {/* Stone step vertical front riser */}
-                <path
-                  d={`M 68 ${leftY + 34} L 494 ${rightY + 20} L 494 ${rightY + 52} L 68 ${leftY + 68} Z`}
+                  d={`M ${blX} ${blY} L ${flX} ${flY} L ${flX} ${risBotFrontY} L ${blX} ${risBotBackY} Z`}
                   fill={riserFill}
                   stroke={PALETTE.ink}
                   strokeWidth="4"
                   strokeLinejoin="round"
                 />
-                {/* Subtle worn stone edge highlight under lantern */}
-                {warmFactor > 0.12 && (
-                  <line
-                    x1="120"
-                    y1={leftY + 29}
-                    x2="486"
-                    y2={rightY + 18}
-                    stroke={PALETTE.amber}
-                    strokeWidth="2.6"
-                    opacity={warmFactor * 0.55}
+                {/* Subtle shadow band under overhanging stone nosing */}
+                <path
+                  d={`M ${blX + 2} ${blY + 5} L ${flX - 2} ${flY + 5}`}
+                  stroke="#080D18"
+                  strokeWidth="5"
+                  opacity="0.72"
+                />
+
+                {/* Front cutaway stone slab thickness on near edge */}
+                <path
+                  d={`M ${flX} ${flY} L ${frX} ${frY} L ${frX} ${frY + 14} L ${flX} ${flY + 14} Z`}
+                  fill={sideFill}
+                  stroke={PALETTE.ink}
+                  strokeWidth="3.6"
+                  strokeLinejoin="round"
+                />
+
+                {/* Bright top tread surface catching warm lantern light */}
+                <path
+                  d={`M ${blX} ${blY} L ${brX} ${brY} L ${frX} ${frY} L ${flX} ${flY} Z`}
+                  fill={treadFill}
+                  stroke={PALETTE.ink}
+                  strokeWidth="4"
+                  strokeLinejoin="round"
+                />
+
+                {/* Subtle stone wear / masonry crack across tread */}
+                <path
+                  d={`M ${(blX + brX) * 0.52} ${(blY + brY) * 0.52} L ${(flX + frX) * 0.48} ${(flY + frY) * 0.48}`}
+                  stroke={PALETTE.ink}
+                  strokeWidth="2"
+                  opacity="0.32"
+                />
+
+                {/* Warm amber highlight along lit tread nosing edge */}
+                {warmFactor > 0.1 && (
+                  <path
+                    d={`M ${blX + 8} ${blY + 2} L ${flX - 6} ${flY - 1} L ${frX - 10} ${frY - 1}`}
+                    fill="none"
+                    stroke={warmFactor > 0.55 ? PALETTE.amberHot : PALETTE.amber}
+                    strokeWidth="2.8"
                     strokeLinecap="round"
+                    opacity={warmFactor * 0.72}
                   />
                 )}
               </g>
@@ -1850,28 +2054,32 @@ const StairScene = () => {
           })}
         </g>
 
-        {/* 6. Hand-drawn Iron/Rope Wall Handrail on Left Inner Wall */}
+        {/* 7. Warm Ambient Lantern Pool Illuminating Steps, Wall & Bara */}
+        <rect x="46" y="-40" width="628" height="1360" fill="url(#st-lantern-pool)" />
+
+        {/* 8. Grounded Contact Shadows Directly Under Bara's Boots on the Stone Treads */}
         <g>
-          <path
-            d="M 92 -40 Q 82 320 96 640 Q 108 960 92 1320"
-            fill="none"
-            stroke="#3C3634"
-            strokeWidth="7"
-            strokeLinecap="round"
+          {/* Back boot contact shadow */}
+          <ellipse
+            cx={bBootWorld.x}
+            cy={bBootWorld.y + 1 + backLift * 20}
+            rx={lerp(27, 17, backLift)}
+            ry={lerp(8.5, 5, backLift)}
+            fill="#060A13"
+            opacity={lerp(0.68, 0.24, backLift)}
           />
-          <path
-            d="M 92 -40 Q 82 320 96 640 Q 108 960 92 1320"
-            fill="none"
-            stroke={PALETTE.ink}
-            strokeWidth="2.5"
-            strokeDasharray="10 12"
+          {/* Front boot contact shadow */}
+          <ellipse
+            cx={fBootWorld.x}
+            cy={fBootWorld.y + 1 + frontLift * 20}
+            rx={lerp(27, 17, frontLift)}
+            ry={lerp(8.5, 5, frontLift)}
+            fill="#060A13"
+            opacity={lerp(0.68, 0.24, frontLift)}
           />
         </g>
 
-        {/* 7. Warm Ambient Lantern Pool Behind & Around Bara */}
-        <rect x="46" y="-40" width="628" height="1360" fill="url(#st-lantern-pool)" />
-
-        {/* 8. C01 Bara Climbing Rapidly with Swinging Lantern */}
+        {/* 9. C01 Bara Centered in Frame Climbing Rapidly with Swinging Lantern */}
         <Bara
           x={baraX}
           y={baraY}
@@ -1900,14 +2108,14 @@ const StairScene = () => {
           opacity="0.24"
         />
 
-        {/* 9. Lighting Darkness Vignette (ONLY Bara's lantern illuminates the tower) */}
+        {/* 10. Lighting Darkness Vignette (Dark Cinematic, Main Light From Bara's Lantern) */}
         <rect x="-20" y="-40" width="760" height="1360" fill="url(#st-dark-vignette)" />
 
-        {/* 10. Foreground Cutaway Stone Wall Cross-Section Framing (Left & Right) */}
+        {/* 11. Foreground Cutaway Stone Wall Cross-Section Framing (Left & Right) */}
         <g>
           {/* Left thick cutaway masonry edge */}
           <path
-            d="M -30 -40 L 74 -40 L 62 180 L 76 410 L 58 670 L 74 920 L 60 1160 L 74 1320 L -30 1320 Z"
+            d="M -30 -40 L 66 -40 L 56 180 L 68 410 L 52 670 L 66 920 L 54 1160 L 66 1320 L -30 1320 Z"
             fill="#0B111E"
             stroke={PALETTE.ink}
             strokeWidth="5.5"
@@ -1915,7 +2123,7 @@ const StairScene = () => {
           />
           {/* Right thick cutaway masonry edge */}
           <path
-            d="M 750 -40 L 646 -40 L 660 200 L 644 450 L 662 710 L 648 970 L 662 1320 L 750 1320 Z"
+            d="M 750 -40 L 662 -40 L 672 200 L 660 450 L 674 710 L 662 970 L 672 1320 L 750 1320 Z"
             fill="#0B111E"
             stroke={PALETTE.ink}
             strokeWidth="5.5"
@@ -1924,8 +2132,8 @@ const StairScene = () => {
           {/* Subtle cutaway block joint lines */}
           {[140, 320, 500, 680, 860, 1040].map((by) => (
             <g key={by} stroke="#1D2A42" strokeWidth="2.5" opacity="0.55">
-              <line x1="0" y1={by} x2="62" y2={by + 8} />
-              <line x1="658" y1={by + 12} x2="720" y2={by + 4} />
+              <line x1="0" y1={by} x2="56" y2={by + 8} />
+              <line x1="668" y1={by + 12} x2="720" y2={by + 4} />
             </g>
           ))}
         </g>
@@ -1981,14 +2189,13 @@ const Captions = ({ frame, fps }) => {
           backgroundColor: 'rgba(10, 16, 30, 0.80)',
           border: '1.5px solid rgba(220, 233, 236, 0.16)',
           borderRadius: 24,
-          padding: '15px 26px',
+          padding: '15px 24px',
           boxShadow: '0 10px 28px rgba(0, 0, 0, 0.45)',
           display: 'flex',
           flexWrap: 'wrap',
           justifyContent: 'center',
-          alignItems: 'baseline',
-          columnGap: 11,
-          rowGap: 4,
+          alignItems: 'center',
+          rowGap: 6,
         }}
       >
         {activeGroup.map((item, idx) => {
@@ -2011,8 +2218,10 @@ const Captions = ({ frame, fps }) => {
                 lineHeight: 1.2,
                 color,
                 display: 'inline-block',
-                transform: isActive ? 'scale(1.08)' : 'scale(1)',
-                transformOrigin: 'center bottom',
+                margin: '0 0.22em',
+                whiteSpace: 'nowrap',
+                transform: isActive ? 'scale(1.05)' : 'scale(1)',
+                transformOrigin: 'center',
                 textShadow: isActive
                   ? '0 2px 14px rgba(255, 184, 77, 0.45)'
                   : '0 2px 6px rgba(0, 0, 0, 0.55)',
