@@ -1,0 +1,40 @@
+name: render-remotion
+on:
+  workflow_dispatch:
+    inputs:
+      proyek:
+        description: Folder proyek di repo
+        required: true
+        default: projects/random-vidzzz-short24
+      komposisi:
+        description: ID komposisi Remotion
+        required: true
+        default: RandomVidzzzShort24
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Pasang ffmpeg + dependensi Chrome
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 libcairo2
+      - name: Install dependensi proyek
+        working-directory: ${{ inputs.proyek }}
+        run: npm install --no-audit --no-fund
+      - name: Render Remotion
+        working-directory: ${{ inputs.proyek }}
+        env:
+          KOMPOSISI: ${{ inputs.komposisi }}
+        run: |
+          mkdir -p out
+          node node_modules/@remotion/cli/remotion-cli.js render src/index.jsx "$KOMPOSISI" out/final.mp4 --concurrency=4 --gl=angle --chromium-flags='{"enable-unsafe-swiftshader":true}'
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,codec_name -of default=noprint_wrappers=1 out/final.mp4
+      - name: Unggah hasil
+        uses: actions/upload-artifact@v4
+        with:
+          name: hasil-render-remotion
+          path: ${{ inputs.proyek }}/out/
+          retention-days: 7

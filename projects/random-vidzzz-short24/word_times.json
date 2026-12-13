@@ -1,0 +1,774 @@
+{
+ "words": [
+  {
+   "shot": 0,
+   "i": 0,
+   "word": "Matamu",
+   "start": 0.0,
+   "end": 0.46
+  },
+  {
+   "shot": 0,
+   "i": 1,
+   "word": "berair",
+   "start": 0.46,
+   "end": 0.76
+  },
+  {
+   "shot": 0,
+   "i": 2,
+   "word": "saat",
+   "start": 0.76,
+   "end": 1.02
+  },
+  {
+   "shot": 0,
+   "i": 3,
+   "word": "menguap?",
+   "start": 1.02,
+   "end": 1.56
+  },
+  {
+   "shot": 0,
+   "i": 4,
+   "word": "Itu",
+   "start": 1.98,
+   "end": 2.36
+  },
+  {
+   "shot": 0,
+   "i": 5,
+   "word": "bukan",
+   "start": 2.36,
+   "end": 2.62
+  },
+  {
+   "shot": 0,
+   "i": 6,
+   "word": "karena",
+   "start": 2.62,
+   "end": 3.06
+  },
+  {
+   "shot": 0,
+   "i": 7,
+   "word": "kamu",
+   "start": 3.06,
+   "end": 3.3
+  },
+  {
+   "shot": 0,
+   "i": 8,
+   "word": "sedih.",
+   "start": 3.3,
+   "end": 3.72
+  },
+  {
+   "shot": 1,
+   "i": 0,
+   "word": "Wajahmu",
+   "start": 4.34,
+   "end": 4.7
+  },
+  {
+   "shot": 1,
+   "i": 1,
+   "word": "sedang",
+   "start": 4.7,
+   "end": 4.94
+  },
+  {
+   "shot": 1,
+   "i": 2,
+   "word": "memeras",
+   "start": 4.94,
+   "end": 5.46
+  },
+  {
+   "shot": 1,
+   "i": 3,
+   "word": "kelenjar",
+   "start": 5.46,
+   "end": 5.76
+  },
+  {
+   "shot": 1,
+   "i": 4,
+   "word": "air",
+   "start": 5.76,
+   "end": 6.0
+  },
+  {
+   "shot": 1,
+   "i": 5,
+   "word": "matamu",
+   "start": 6.0,
+   "end": 6.44
+  },
+  {
+   "shot": 1,
+   "i": 6,
+   "word": "sendiri.",
+   "start": 6.44,
+   "end": 6.8
+  },
+  {
+   "shot": 2,
+   "i": 0,
+   "word": "Saat",
+   "start": 7.36,
+   "end": 7.62
+  },
+  {
+   "shot": 2,
+   "i": 1,
+   "word": "menguap,",
+   "start": 7.62,
+   "end": 8.2
+  },
+  {
+   "shot": 2,
+   "i": 2,
+   "word": "otot",
+   "start": 8.2,
+   "end": 8.7
+  },
+  {
+   "shot": 2,
+   "i": 3,
+   "word": "wajah",
+   "start": 8.7,
+   "end": 9.14
+  },
+  {
+   "shot": 2,
+   "i": 4,
+   "word": "dan",
+   "start": 9.14,
+   "end": 9.36
+  },
+  {
+   "shot": 2,
+   "i": 5,
+   "word": "kelopak",
+   "start": 9.36,
+   "end": 9.7
+  },
+  {
+   "shot": 2,
+   "i": 6,
+   "word": "mata",
+   "start": 9.7,
+   "end": 10.0
+  },
+  {
+   "shot": 2,
+   "i": 7,
+   "word": "menegang",
+   "start": 10.0,
+   "end": 10.46
+  },
+  {
+   "shot": 2,
+   "i": 8,
+   "word": "bersamaan,",
+   "start": 10.46,
+   "end": 11.28
+  },
+  {
+   "shot": 2,
+   "i": 9,
+   "word": "lalu",
+   "start": 11.58,
+   "end": 11.76
+  },
+  {
+   "shot": 2,
+   "i": 10,
+   "word": "menekan",
+   "start": 11.76,
+   "end": 12.2
+  },
+  {
+   "shot": 2,
+   "i": 11,
+   "word": "kelenjar",
+   "start": 12.2,
+   "end": 12.6
+  },
+  {
+   "shot": 2,
+   "i": 12,
+   "word": "lakrimal",
+   "start": 12.78,
+   "end": 13.16
+  },
+  {
+   "shot": 2,
+   "i": 13,
+   "word": "di",
+   "start": 13.16,
+   "end": 13.3
+  },
+  {
+   "shot": 2,
+   "i": 14,
+   "word": "atas",
+   "start": 13.3,
+   "end": 13.54
+  },
+  {
+   "shot": 2,
+   "i": 15,
+   "word": "mata.",
+   "start": 13.54,
+   "end": 13.84
+  },
+  {
+   "shot": 3,
+   "i": 0,
+   "word": "Kamu",
+   "start": 14.52,
+   "end": 14.86
+  },
+  {
+   "shot": 3,
+   "i": 1,
+   "word": "tim",
+   "start": 14.86,
+   "end": 15.0
+  },
+  {
+   "shot": 3,
+   "i": 2,
+   "word": "mata",
+   "start": 15.0,
+   "end": 15.22
+  },
+  {
+   "shot": 3,
+   "i": 3,
+   "word": "berair,",
+   "start": 15.22,
+   "end": 15.68
+  },
+  {
+   "shot": 3,
+   "i": 4,
+   "word": "atau",
+   "start": 15.68,
+   "end": 16.24
+  },
+  {
+   "shot": 3,
+   "i": 5,
+   "word": "tim",
+   "start": 16.24,
+   "end": 16.64
+  },
+  {
+   "shot": 3,
+   "i": 6,
+   "word": "hidung",
+   "start": 16.64,
+   "end": 16.92
+  },
+  {
+   "shot": 3,
+   "i": 7,
+   "word": "ikut",
+   "start": 16.92,
+   "end": 17.14
+  },
+  {
+   "shot": 3,
+   "i": 8,
+   "word": "meler?",
+   "start": 17.14,
+   "end": 17.52
+  },
+  {
+   "shot": 3,
+   "i": 9,
+   "word": "Yang",
+   "start": 17.94,
+   "end": 18.18
+  },
+  {
+   "shot": 3,
+   "i": 10,
+   "word": "tim",
+   "start": 18.18,
+   "end": 18.34
+  },
+  {
+   "shot": 3,
+   "i": 11,
+   "word": "berair,",
+   "start": 18.34,
+   "end": 18.72
+  },
+  {
+   "shot": 3,
+   "i": 12,
+   "word": "subscribe",
+   "start": 19.02,
+   "end": 19.32
+  },
+  {
+   "shot": 3,
+   "i": 13,
+   "word": "ya!",
+   "start": 19.32,
+   "end": 19.64
+  },
+  {
+   "shot": 4,
+   "i": 0,
+   "word": "Tekanan",
+   "start": 20.26,
+   "end": 20.5
+  },
+  {
+   "shot": 4,
+   "i": 1,
+   "word": "itu",
+   "start": 20.5,
+   "end": 20.8
+  },
+  {
+   "shot": 4,
+   "i": 2,
+   "word": "mendorong",
+   "start": 20.8,
+   "end": 21.22
+  },
+  {
+   "shot": 4,
+   "i": 3,
+   "word": "air",
+   "start": 21.22,
+   "end": 21.4
+  },
+  {
+   "shot": 4,
+   "i": 4,
+   "word": "mata",
+   "start": 21.4,
+   "end": 21.72
+  },
+  {
+   "shot": 4,
+   "i": 5,
+   "word": "keluar",
+   "start": 21.72,
+   "end": 22.02
+  },
+  {
+   "shot": 4,
+   "i": 6,
+   "word": "lebih",
+   "start": 22.02,
+   "end": 22.48
+  },
+  {
+   "shot": 4,
+   "i": 7,
+   "word": "banyak",
+   "start": 22.48,
+   "end": 22.9
+  },
+  {
+   "shot": 4,
+   "i": 8,
+   "word": "dari",
+   "start": 22.9,
+   "end": 23.12
+  },
+  {
+   "shot": 4,
+   "i": 9,
+   "word": "biasanya.",
+   "start": 23.12,
+   "end": 23.78
+  },
+  {
+   "shot": 5,
+   "i": 0,
+   "word": "Saluran",
+   "start": 24.32,
+   "end": 24.62
+  },
+  {
+   "shot": 5,
+   "i": 1,
+   "word": "pembuang",
+   "start": 24.62,
+   "end": 25.04
+  },
+  {
+   "shot": 5,
+   "i": 2,
+   "word": "kecil",
+   "start": 25.04,
+   "end": 25.4
+  },
+  {
+   "shot": 5,
+   "i": 3,
+   "word": "di",
+   "start": 25.4,
+   "end": 25.6
+  },
+  {
+   "shot": 5,
+   "i": 4,
+   "word": "sudut",
+   "start": 25.6,
+   "end": 25.88
+  },
+  {
+   "shot": 5,
+   "i": 5,
+   "word": "mata",
+   "start": 25.88,
+   "end": 26.12
+  },
+  {
+   "shot": 5,
+   "i": 6,
+   "word": "juga",
+   "start": 26.12,
+   "end": 26.5
+  },
+  {
+   "shot": 5,
+   "i": 7,
+   "word": "ikut",
+   "start": 26.5,
+   "end": 26.74
+  },
+  {
+   "shot": 5,
+   "i": 8,
+   "word": "tertekan,",
+   "start": 26.74,
+   "end": 27.22
+  },
+  {
+   "shot": 5,
+   "i": 9,
+   "word": "jadi",
+   "start": 27.22,
+   "end": 27.96
+  },
+  {
+   "shot": 5,
+   "i": 10,
+   "word": "air",
+   "start": 27.96,
+   "end": 28.16
+  },
+  {
+   "shot": 5,
+   "i": 11,
+   "word": "mata",
+   "start": 28.16,
+   "end": 28.42
+  },
+  {
+   "shot": 5,
+   "i": 12,
+   "word": "tidak",
+   "start": 28.42,
+   "end": 28.78
+  },
+  {
+   "shot": 5,
+   "i": 13,
+   "word": "sempat",
+   "start": 28.78,
+   "end": 29.24
+  },
+  {
+   "shot": 5,
+   "i": 14,
+   "word": "mengalir",
+   "start": 29.24,
+   "end": 29.62
+  },
+  {
+   "shot": 5,
+   "i": 15,
+   "word": "pergi.",
+   "start": 29.62,
+   "end": 29.98
+  },
+  {
+   "shot": 6,
+   "i": 0,
+   "word": "Akhirnya",
+   "start": 30.6,
+   "end": 31.08
+  },
+  {
+   "shot": 6,
+   "i": 1,
+   "word": "air",
+   "start": 31.08,
+   "end": 31.4
+  },
+  {
+   "shot": 6,
+   "i": 2,
+   "word": "mata",
+   "start": 31.4,
+   "end": 31.66
+  },
+  {
+   "shot": 6,
+   "i": 3,
+   "word": "meluap",
+   "start": 31.66,
+   "end": 32.1
+  },
+  {
+   "shot": 6,
+   "i": 4,
+   "word": "dan",
+   "start": 32.1,
+   "end": 32.36
+  },
+  {
+   "shot": 6,
+   "i": 5,
+   "word": "menetes,",
+   "start": 32.36,
+   "end": 32.98
+  },
+  {
+   "shot": 6,
+   "i": 6,
+   "word": "seperti",
+   "start": 33.4,
+   "end": 33.58
+  },
+  {
+   "shot": 6,
+   "i": 7,
+   "word": "habis",
+   "start": 33.58,
+   "end": 34.0
+  },
+  {
+   "shot": 6,
+   "i": 8,
+   "word": "menangis,",
+   "start": 34.0,
+   "end": 34.68
+  },
+  {
+   "shot": 6,
+   "i": 9,
+   "word": "padahal",
+   "start": 34.96,
+   "end": 35.24
+  },
+  {
+   "shot": 6,
+   "i": 10,
+   "word": "cuma",
+   "start": 35.24,
+   "end": 35.42
+  },
+  {
+   "shot": 6,
+   "i": 11,
+   "word": "menguap.",
+   "start": 35.42,
+   "end": 36.08
+  },
+  {
+   "shot": 7,
+   "i": 0,
+   "word": "Jadi",
+   "start": 36.5,
+   "end": 36.76
+  },
+  {
+   "shot": 7,
+   "i": 1,
+   "word": "ini",
+   "start": 36.76,
+   "end": 37.24
+  },
+  {
+   "shot": 7,
+   "i": 2,
+   "word": "cuma",
+   "start": 37.24,
+   "end": 37.46
+  },
+  {
+   "shot": 7,
+   "i": 3,
+   "word": "efek",
+   "start": 37.46,
+   "end": 37.78
+  },
+  {
+   "shot": 7,
+   "i": 4,
+   "word": "perasan",
+   "start": 37.78,
+   "end": 38.12
+  },
+  {
+   "shot": 7,
+   "i": 5,
+   "word": "otot",
+   "start": 38.12,
+   "end": 38.4
+  },
+  {
+   "shot": 7,
+   "i": 6,
+   "word": "wajah,",
+   "start": 38.4,
+   "end": 38.98
+  },
+  {
+   "shot": 7,
+   "i": 7,
+   "word": "bukan",
+   "start": 39.18,
+   "end": 39.32
+  },
+  {
+   "shot": 7,
+   "i": 8,
+   "word": "tanda",
+   "start": 39.32,
+   "end": 39.76
+  },
+  {
+   "shot": 7,
+   "i": 9,
+   "word": "kamu",
+   "start": 39.76,
+   "end": 40.0
+  },
+  {
+   "shot": 7,
+   "i": 10,
+   "word": "cengeng.",
+   "start": 40.0,
+   "end": 40.56
+  },
+  {
+   "shot": 8,
+   "i": 0,
+   "word": "Kamu",
+   "start": 41.04,
+   "end": 41.54
+  },
+  {
+   "shot": 8,
+   "i": 1,
+   "word": "tim",
+   "start": 41.54,
+   "end": 41.74
+  },
+  {
+   "shot": 8,
+   "i": 2,
+   "word": "mata",
+   "start": 41.74,
+   "end": 42.0
+  },
+  {
+   "shot": 8,
+   "i": 3,
+   "word": "berair",
+   "start": 42.0,
+   "end": 42.32
+  },
+  {
+   "shot": 8,
+   "i": 4,
+   "word": "itu",
+   "start": 42.32,
+   "end": 42.58
+  },
+  {
+   "shot": 8,
+   "i": 5,
+   "word": "mengganggu,",
+   "start": 42.58,
+   "end": 43.16
+  },
+  {
+   "shot": 8,
+   "i": 6,
+   "word": "atau",
+   "start": 43.48,
+   "end": 43.78
+  },
+  {
+   "shot": 8,
+   "i": 7,
+   "word": "tim",
+   "start": 43.78,
+   "end": 44.22
+  },
+  {
+   "shot": 8,
+   "i": 8,
+   "word": "itu",
+   "start": 44.22,
+   "end": 44.46
+  },
+  {
+   "shot": 8,
+   "i": 9,
+   "word": "tanda",
+   "start": 44.46,
+   "end": 44.68
+  },
+  {
+   "shot": 8,
+   "i": 10,
+   "word": "ngantuk",
+   "start": 44.68,
+   "end": 44.98
+  },
+  {
+   "shot": 8,
+   "i": 11,
+   "word": "berat?",
+   "start": 44.98,
+   "end": 45.5
+  },
+  {
+   "shot": 8,
+   "i": 12,
+   "word": "Tulis",
+   "start": 45.82,
+   "end": 46.16
+  },
+  {
+   "shot": 8,
+   "i": 13,
+   "word": "di",
+   "start": 46.16,
+   "end": 46.28
+  },
+  {
+   "shot": 8,
+   "i": 14,
+   "word": "komentar!",
+   "start": 46.28,
+   "end": 46.7
+  }
+ ]
+}
