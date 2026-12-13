@@ -52,7 +52,7 @@ const Badge: React.FC = () => (
 const BigText: React.FC<{ children: React.ReactNode; opacity: number; top?: number; size?: number }> =
   ({ children, opacity, top = 96, size = 40 }) => (
     <div style={{ position: "absolute", left: 0, right: 0, top, display: "flex", justifyContent: "center", opacity, zIndex: 7 }}>
-      <span style={{ fontFamily: FONT, fontWeight: 800, fontSize: size, color: "#B71C1C", textShadow: "0 3px 0 rgba(255,255,255,0.85)", textAlign: "center", lineHeight: 1.15 }}>{children}</span>
+      <span style={{ fontFamily: FONT, fontWeight: 800, fontSize: size, color: "#B71C1C", background: "rgba(255,255,255,0.82)", padding: "4px 22px", borderRadius: 999, textAlign: "center", lineHeight: 1.15 }}>{children}</span>
     </div>
   );
 
@@ -177,7 +177,7 @@ const Scene3: React.FC = () => (
         <Phone left={380} top={320} width={300} title="🎓 Alumni 2016 (48)" shake={Math.sin(f * 1.4) * 2}>
           {msgs.slice(0, n).map((m, i) => <Chat key={i} text={m} mine={i % 3 === 2} small={["Rina", "Dodi", "Budi", "Sari", "Agus", "Rina"][i]} />)}
         </Phone>
-        <div style={{ position: "absolute", left: 585, top: 275, background: "#D32F2F", color: "#fff", fontFamily: FONT, fontWeight: 900, fontSize: 34, padding: "6px 20px", borderRadius: 999, border: "4px solid #fff", zIndex: 6 }}>{Math.min(999, 12 + f * 9)} pesan</div>
+        <div style={{ position: "absolute", left: 540, top: 262, background: "#D32F2F", color: "#fff", fontFamily: FONT, fontWeight: 900, fontSize: 34, padding: "6px 20px", borderRadius: 999, border: "4px solid #fff", zIndex: 6 }}>{Math.min(999, 12 + f * 9)} pesan</div>
       </>
     );
   }} />
