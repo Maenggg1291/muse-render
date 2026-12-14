@@ -2325,11 +2325,11 @@ const PortraitFamilyScene = ({camState, localFrame, seed}) => (
       <g transform="rotate(-1.2 640 330)">
         <rect x="215" y="92" width="850" height="430" rx="4" fill="#e9dfc9" stroke="#8a7f66" strokeWidth="3" />
         <rect x="245" y="122" width="790" height="330" fill="#232833" />
-        <Silhouette x={360} y={392} s={1.55} tone="#39404e" />
-        <Silhouette x={505} y={398} s={1.32} tone="#454c5c" />
-        <Silhouette x={640} y={388} s={1.62} tone="#39404e" />
-        <Silhouette x={772} y={400} s={1.42} tone="#454c5c" />
-        <Silhouette x={898} y={408} s={1.28} tone="#39404e" />
+        <Silhouette x={360} y={338} s={1.18} tone="#39404e" />
+        <Silhouette x={505} y={344} s={1.0} tone="#454c5c" />
+        <Silhouette x={640} y={334} s={1.24} tone="#39404e" />
+        <Silhouette x={772} y={346} s={1.08} tone="#454c5c" />
+        <Silhouette x={898} y={352} s={0.98} tone="#39404e" />
         <text x="640" y="498" textAnchor="middle" fontFamily="Georgia, serif" fontSize="25" letterSpacing="3" fill="#3c362a">
           HELEN · ALMA · PATRICIA · JOHN · FREDERICK
         </text>
@@ -2439,7 +2439,7 @@ const BallroomScene = ({camState, localFrame, seed}) => (
   <>
     <ArchiveRoomFar camState={camState} seed={seed} blindsMode="grid" cx="50%" cy="22%" />
     <ParallaxLayer camState={camState} factor={PARALLAX.mid} zIndex={2}>
-      {[150, 330, 950, 1130].map((x) => <rect key={x} x={x} y="120" width="42" height="430" fill="#1e222c" stroke="#3a404e" strokeWidth="2" />)}
+      {[150, 330, 950, 1130].map((x) => <rect key={x} x={x} y="120" width="42" height="430" fill="#262c38" stroke="#565e6e" strokeWidth="2" />)}
       <polygon points="-200,560 1480,560 1480,860 -200,860" fill="#171310" />
       {[-80, 180, 440, 700, 960, 1220].map((x) => <line key={x} x1={x} y1="560" x2={x + (x - 640) * 0.7} y2="760" stroke="rgba(220,200,165,0.13)" strokeWidth="4" />)}
     </ParallaxLayer>
@@ -2457,7 +2457,7 @@ const BallroomScene = ({camState, localFrame, seed}) => (
       </g>
       {/* empty chairs in a row */}
       {[330, 450, 570, 690].map((x) => (
-        <g key={x} stroke="#2c2620" strokeWidth="8" fill="none">
+        <g key={x} stroke="#6e5a40" strokeWidth="8" fill="none">
           <path d={`M ${x} 470 L ${x} 560 M ${x + 62} 470 L ${x + 62} 560 M ${x} 505 L ${x + 62} 505 M ${x} 470 L ${x + 62} 470`} />
         </g>
       ))}
@@ -2643,7 +2643,7 @@ const FingerprintScene = ({camState, localFrame, seed}) => (
         {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
           <path
             key={i}
-            d={`M ${400 - i * 4} ${500 - i * 6} C ${380 - i * 10} ${330 - i * 8} ${440 - i * 6} ${175 + i * 14} 560 ${168 + i * 16} C 680 ${175 + i * 14} ${742 + i * 8} ${335 - i * 6} ${722 + i * 4} ${500 - i * 6}`}
+            d={`M ${452 - i * 3} ${505 - i * 5} C ${425 - i * 9} ${360 - i * 6} ${462 - i * 5} ${185 + i * 15} 560 ${178 + i * 17} C 658 ${185 + i * 15} ${695 + i * 9} ${365 - i * 6} ${668 + i * 3} ${505 - i * 5}`}
             fill="none" stroke={i === 3 ? '#b57e2e' : '#4c4434'} strokeWidth={i === 3 ? 8 : 6} opacity="0.88"
           />
         ))}
