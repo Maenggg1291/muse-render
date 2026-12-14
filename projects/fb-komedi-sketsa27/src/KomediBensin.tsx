@@ -285,7 +285,7 @@ const Scene0: React.FC = () => {
         <div style={{ ...charWrap(390, 330, 210), zIndex: 5 }}>
           <Stick costume="budi" pose="ride" frame={f} mouth="worried" lean={4} />
         </div>
-        <Papan left={36} bottom={700} text="HARGA MAU NAIK!" sub="ANTRE 40 MENIT" />
+        <Papan left={78} bottom={700} text="HARGA MAU NAIK!" sub="ANTRE 40 MENIT" />
       </Cam27>
       <BigHookText opacity={textOp} size={42}>Harga bensin MAU NAIK!<br />Antreannya mengular!</BigHookText>
       <Badge27 />
@@ -308,7 +308,7 @@ const Scene1: React.FC = () => {
         <div style={{ ...charWrap(478, 238, 205), zIndex: 5 }}>
           <Stick costume="emak" pose="standHips" frame={f} mouth="flat" lean={-4} />
         </div>
-        <Papan left={44} bottom={690} text="40 MENIT" sub="SANGGUP!" bg="#1976D2" />
+        <Papan left={86} bottom={690} text="40 MENIT" sub="SANGGUP!" bg="#1976D2" />
       </Cam27>
       <BigHookText opacity={textOp} speaker="BUDI" size={42}>40 menit pun<br />Budi sanggupi!</BigHookText>
       <Badge27 />
@@ -354,8 +354,8 @@ const Scene3: React.FC = () => {
         <div style={{ ...charWrap(150, 238, 200), zIndex: 5 }}>
           <Stick costume="ojol" pose="stand" frame={f} mouth="flat" lean={4} />
         </div>
-        <JarumF left={400} bottom={640} frame={f} />
-        <Papan left={52} bottom={700} text="40 MENIT KEMUDIAN..." bg="#37474F" />
+        <JarumF left={352} bottom={640} frame={f} />
+        <Papan left={92} bottom={700} text="40 MENIT KEMUDIAN..." bg="#37474F" />
       </Cam27>
       <BigHookText opacity={textOp} size={44}>Jarumnya...<br />MENTOK DI F!</BigHookText>
       <Badge27 />
@@ -379,7 +379,7 @@ const Scene4: React.FC = () => {
           <Stick costume="ojol" pose="stand" frame={f} mouth="smile" lean={-4} />
         </div>
         <Botol left={372} bottom={430} width={70} />
-        <Papan left={60} bottom={690} text="MASIH PENUH..." bg="#37474F" />
+        <Papan left={100} bottom={690} text="MASIH PENUH..." bg="#37474F" />
       </Cam27>
       <BigHookText opacity={textOp} speaker="BUDI" size={42}>Air mineral<br />satu saja, Pak...</BigHookText>
       <Badge27 />
@@ -429,7 +429,7 @@ const Scene6: React.FC = () => {
         <div style={{ ...charWrap(478, 238, 210), transform: `translateY(${laugh * 0.6}px)`, zIndex: 5 }}>
           <Stick costume="emak" pose="standHips" frame={f} mouth="smile" lean={-4} />
         </div>
-        <Papan left={44} bottom={700} text="ANTRE 40 MENIT" sub="DAPATNYA AIR MINERAL" bg="#1976D2" />
+        <Papan left={86} bottom={700} text="ANTRE 40 MENIT" sub="DAPATNYA AIR MINERAL" bg="#1976D2" />
       </Cam27>
       <BigHookText opacity={textOp} size={44}>Pulang cuma bawa<br />air mineral!</BigHookText>
       <Badge27 />
