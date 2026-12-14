@@ -58,7 +58,6 @@ function Shot2({p,cam}){return(<><Num n={1}/>
   {[0,1,2,3,4].map(i=>(<circle key={i} cx={110+((p*520+i*115)%480)} cy={120+((i*37)%70)} r={15+(i%3)*7} fill={YELLOW} stroke={INK} strokeWidth="4"/>))}
  </svg>
  <Waves x={500} y={300} p={p} color={YELLOW} s={0.9}/>
- <Pill x={180} y={795} bg={CARD} fg={INK}>GAS + CAIRAN DIDORONG USUS</Pill>
  <Hud cam={cam}><Title>PERUT KERONCONGAN</Title><Chip p={p} bg={CYAN}>BUKAN SELALU TANDA LAPAR</Chip></Hud></>);}
 function Shot3({p,cam}){const pop=ip(p,0.45,0.6,0,1);return(<><Num n={2}/>
  <svg width="620" height="520" viewBox="0 0 620 520" style={{position:'absolute',left:50,top:300}}>
@@ -68,7 +67,6 @@ function Shot3({p,cam}){const pop=ip(p,0.45,0.6,0,1);return(<><Num n={2}/>
   {[0,1,2,3].map(i=>(<circle key={i} cx={275+i*38} cy={245+(i%2)*38} r={12+pop*10} fill="#fff" stroke={INK} strokeWidth="4"/>))}
  </svg>
  <div style={{position:'absolute',left:440,top:330,fontFamily:FONT,fontWeight:800,fontSize:62,color:YELLOW,transform:`rotate(-8deg) scale(${0.6+pop*0.6})`,opacity:pop}}>KREK!</div>
- <Pill x={130} y={800} bg={CARD} fg={INK}>GELEMBUNG GAS DI CAIRAN SENDI</Pill>
  <Hud cam={cam}><Title>SENDI BERBUNYI KREK</Title><Chip p={p}>TEKANAN BERUBAH SAAT BERGERAK</Chip></Hud></>);}
 function Shot4({p,cam}){return(<>
  <div style={{position:'absolute',left:44,top:400,width:302,height:300,background:CARD,border:`5px solid ${INK}`,borderRadius:22,transform:'rotate(-3deg)',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:14}}>
@@ -87,7 +85,6 @@ function Shot5({p,cam}){const jump=Math.abs(Math.sin(p*Math.PI*3))*36;return(<><
   <path d="M90 445 Q300 360 510 445" fill="none" stroke={YELLOW} strokeWidth="30" strokeLinecap="round"/>
  </svg>
  <div style={{position:'absolute',left:465,top:300-jump,fontFamily:FONT,fontWeight:800,fontSize:56,color:YELLOW,transform:'rotate(6deg)'}}>HIK!</div>
- <Pill x={165} y={800} bg={CARD} fg={INK}>DIAFRAGMA BERKONTRAKSI TIBA-TIBA</Pill>
  <Hud cam={cam}><Title>CEGUKAN</Title><Chip p={p} bg={CYAN}>PITA SUARA MENUTUP = BUNYI HIK</Chip></Hud></>);}
 function Shot6({p,cam}){const blast=ip(p,0.45,0.75,0,1);return(<><Num n={4}/>
  <svg width="560" height="520" viewBox="0 0 560 520" style={{position:'absolute',left:80,top:300}}>
@@ -109,7 +106,6 @@ function Shot7({p,cam}){const vib=Math.sin(p*Math.PI*10)*5;return(<><Num n={5}/>
   <path d={`M285 ${235+vib} Q400 ${200-vib} 545 ${245+vib}`} fill="none" stroke={CYAN} strokeWidth="14" strokeLinecap="round" strokeDasharray="26 22"/>
  </svg>
  <div style={{position:'absolute',left:480,top:300,fontFamily:FONT,fontWeight:800,fontSize:54,color:CYAN}}>Zzz</div>
- <Pill x={130} y={800} bg={CARD} fg={INK}>JARINGAN TENGGOROKAN BERGETAR</Pill>
  <Hud cam={cam}><Title>NGOROK</Title><Chip p={p} bg={CYAN}>JARINGAN RILEKS DILEWATI UDARA</Chip></Hud></>);}
 function Shot8({p,cam}){return(<>
  <div style={{position:'absolute',left:285,top:295,width:150,height:150,borderRadius:75,background:YELLOW,border:`6px solid ${INK}`,display:'flex',alignItems:'center',justifyContent:'center',fontFamily:FONT,fontWeight:800,fontSize:92,color:RED}}>!</div>
