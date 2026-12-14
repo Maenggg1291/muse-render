@@ -1,0 +1,92 @@
+{
+ "fps": 30,
+ "duration": 46.99,
+ "speech_end": 46.38,
+ "estimated": false,
+ "cuts": [
+  0.0,
+  4.69,
+  10.21,
+  15.24,
+  20.51,
+  26.1,
+  31.2,
+  36.28,
+  42.22,
+  46.99
+ ],
+ "sentences": [
+  {
+   "shot": 0,
+   "start": 0.0,
+   "end": 4.44,
+   "speech_end": 4.44,
+   "text": "Tubuhmu berbunyi lima kali ini bukan rusak. Itu tanda mesin di dalammu sedang bekerja.",
+   "words": 14
+  },
+  {
+   "shot": 1,
+   "start": 4.8,
+   "end": 10.0,
+   "speech_end": 10.0,
+   "text": "Satu, perut keroncongan. Usus mendorong gas dan cairan, jadi bunyinya bukan selalu lapar.",
+   "words": 13
+  },
+  {
+   "shot": 2,
+   "start": 10.4,
+   "end": 15.14,
+   "speech_end": 15.14,
+   "text": "Dua, sendi berbunyi krek. Gelembung gas kecil di cairan sendi berubah tekanan saat bergerak.",
+   "words": 14
+  },
+  {
+   "shot": 3,
+   "start": 15.44,
+   "end": 20.3,
+   "speech_end": 20.3,
+   "text": "Kamu tim perut keroncongan, atau tim sendi krek-krek? Yang tim keroncongan, subscribe ya!",
+   "words": 13
+  },
+  {
+   "shot": 4,
+   "start": 20.86,
+   "end": 26.1,
+   "speech_end": 26.1,
+   "text": "Tiga, cegukan. Diafragma berkontraksi tiba-tiba, lalu pita suara menutup dan membuat bunyi hik.",
+   "words": 13
+  },
+  {
+   "shot": 5,
+   "start": 26.1,
+   "end": 31.0,
+   "speech_end": 31.0,
+   "text": "Empat, bersin. Udara disemburkan cepat untuk mengusir debu dan iritan dari hidungmu.",
+   "words": 12
+  },
+  {
+   "shot": 6,
+   "start": 31.42,
+   "end": 36.1,
+   "speech_end": 36.1,
+   "text": "Lima, ngorok. Saat tidur, jaringan tenggorokan rileks dan bergetar dilewati udara.",
+   "words": 11
+  },
+  {
+   "shot": 7,
+   "start": 36.62,
+   "end": 41.84,
+   "speech_end": 41.84,
+   "text": "Kebanyakan bunyi ini normal. Waspada bila disertai nyeri, bengkak, atau henti napas saat tidur.",
+   "words": 14
+  },
+  {
+   "shot": 8,
+   "start": 42.28,
+   "end": 46.38,
+   "speech_end": 46.38,
+   "text": "Kamu tim bunyi tubuh itu lucu, atau tim itu bikin waswas? Tulis di komentar!",
+   "words": 14
+  }
+ ]
+}
