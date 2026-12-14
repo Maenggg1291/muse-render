@@ -76,7 +76,7 @@ const Badge:React.FC<{speaker?:string}> =({speaker})=>
 const Scene:React.FC<{i:number;f:number}> =({i,f})=>{
  const local=f-STARTS[i];
  if(i===0){const inn=ease(local/30);return <AbsoluteFill><Room f={f} slow/><Laptop x={360} y={520} screen={<div style={{fontSize:54}}>LES<br/>ONLINE 💻</div>}/><div style={{opacity:inn}}><Budi x={190} y={880} s={1.05} f={f} look={1}/><Adik x={520} y={900} s={1.05} f={f}/><Emak x={610} y={360} s={.72} f={f}/></div><Badge/><Caption text={CAPTIONS[0]}/></AbsoluteFill>}
- if(i===1)return <AbsoluteFill><Room f={f}/><Laptop x={500} y={560} s={.82} screen={<div style={{fontSize:44}}>LES ONLINE</div>}/><Budi x={240} y={760} s={1.35} f={f} talk arm={-38}/><Adik x={560} y={900} s={.95} f={f}/><Badge speaker="BUDI"/><Caption text={CAPTIONS[1]}/></AbsoluteFill>;
+ if(i===1)return <AbsoluteFill><Room f={f}/><Laptop x={535} y={500} s={.78} screen={<div style={{fontSize:44}}>LES ONLINE</div>}/><Budi x={240} y={760} s={1.35} f={f} talk arm={-38}/><Adik x={560} y={900} s={.95} f={f}/><Badge speaker="BUDI"/><Caption text={CAPTIONS[1]}/></AbsoluteFill>;
  if(i===2)return <AbsoluteFill><Room f={f}/><Emak x={250} y={730} s={1.35} f={f} talk point/><Budi x={540} y={820} s={1.0} f={f} mood="shy"/><Badge speaker="EMAK"/><Caption text={CAPTIONS[2]}/></AbsoluteFill>;
  if(i===3){const jump=Math.abs(Math.sin(local/7))*36;return <AbsoluteFill><Room f={f} slow/><Laptop x={360} y={470} s={1.08} screen={<div style={{fontSize:76}}>7 × 6 = ?</div>}/><Adik x={180} y={920} s={1.0} f={f}/><div style={{transform:`translateY(${-jump}px)`}}><Budi x={520} y={880} s={1.15} f={f} mood="shock" arm={-72}/></div><div style={{position:"absolute",right:54,top:660,fontSize:92}}>❗</div><Badge/><Caption text={CAPTIONS[3]}/></AbsoluteFill>}
  if(i===4)return <AbsoluteFill><Room f={f}/><Laptop x={520} y={520} s={.85} screen={<div style={{fontSize:58}}>42 ✅</div>}/><Budi x={250} y={740} s={1.35} f={f} talk arm={local<90?-70:-15} mood={local<90?"happy":"shy"}/><Adik x={570} y={930} s={.9} f={f}/><Badge speaker="BUDI"/><Caption text={CAPTIONS[4]}/></AbsoluteFill>;
@@ -87,7 +87,7 @@ const Scene:React.FC<{i:number;f:number}> =({i,f})=>{
    <Budi x={190} y={800} s={1.15} f={f} arm={-40}/>
    <div style={{position:"absolute",left:250,top:560,width:170,height:220,background:"#fff",border:"6px solid #dc2626",borderRadius:16,transform:"rotate(7deg)",fontFamily:FONT,textAlign:"center",color:"#dc2626",fontWeight:900}}><div style={{fontSize:34,marginTop:22}}>NILAI</div><div style={{fontSize:88}}>100</div></div>
    <Adik x={540} y={880} s={1.0} f={f} phone/>
-   <Emak x={590} y={430} s={.78} f={f}/>
+   <Emak x={575} y={455} s={.92} f={f}/>
    <div style={{position:"absolute",top:210,left:0,right:0,textAlign:"center",fontSize:52,letterSpacing:16}}>🎉 ✨ 🎉</div>
   </>:<div style={{position:"absolute",inset:0,background:"linear-gradient(160deg,#1e3a8a,#7c3aed)",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",fontFamily:FONT,color:"#fff",textAlign:"center",padding:50}}>
     <div style={{fontSize:44,fontWeight:800}}>Besok:</div><div style={{fontSize:76,fontWeight:900,lineHeight:1.1,marginTop:18}}>Emak Belanja Online</div><div style={{fontSize:80,marginTop:28}}>🛒📦</div></div>}
