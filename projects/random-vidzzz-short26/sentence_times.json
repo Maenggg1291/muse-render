@@ -1,0 +1,92 @@
+{
+ "fps": 30,
+ "duration": 44.293,
+ "speech_end": 44.04,
+ "estimated": false,
+ "cuts": [
+  0.0,
+  4.81,
+  9.89,
+  14.83,
+  20.43,
+  25.09,
+  29.86,
+  35.46,
+  40.27,
+  44.293
+ ],
+ "sentences": [
+  {
+   "shot": 0,
+   "start": 0.0,
+   "end": 4.8,
+   "speech_end": 4.8,
+   "text": "Bersinmu tidak berhenti di satu kali? Itu bukan kebetulan, hidungmu sedang mengulang perintahnya.",
+   "words": 13
+  },
+  {
+   "shot": 1,
+   "start": 4.82,
+   "end": 9.78,
+   "speech_end": 9.78,
+   "text": "Debu, serbuk sari, atau iritan menyentuh lapisan dalam hidung dan membuat sarafnya gelisah.",
+   "words": 13
+  },
+  {
+   "shot": 2,
+   "start": 10.16,
+   "end": 14.68,
+   "speech_end": 14.68,
+   "text": "Sinyal itu melesat ke batang otak, lalu tubuh menarik napas dan menyemburkan udara keluar.",
+   "words": 14
+  },
+  {
+   "shot": 3,
+   "start": 15.18,
+   "end": 20.2,
+   "speech_end": 20.2,
+   "text": "Kamu tim bersin sekali langsung lega, atau tim bersin beruntun? Yang tim beruntun, subscribe ya!",
+   "words": 15
+  },
+  {
+   "shot": 4,
+   "start": 20.8,
+   "end": 24.9,
+   "speech_end": 24.9,
+   "text": "Masalahnya, bersin pertama sering belum membersihkan semua iritan yang menempel di hidung.",
+   "words": 12
+  },
+  {
+   "shot": 5,
+   "start": 25.4,
+   "end": 29.86,
+   "speech_end": 29.86,
+   "text": "Selama pemicunya masih ada, saraf hidung mengirim alarm lagi, dan otak mengulang bersinnya.",
+   "words": 13
+  },
+  {
+   "shot": 6,
+   "start": 29.86,
+   "end": 35.2,
+   "speech_end": 35.2,
+   "text": "Alergi membuat lapisan hidung lebih sensitif, jadi histamin bisa memicu rentetan yang lebih panjang.",
+   "words": 14
+  },
+  {
+   "shot": 7,
+   "start": 35.68,
+   "end": 40.16,
+   "speech_end": 40.16,
+   "text": "Jadi bersin beruntun biasanya tanda pekerjaan belum selesai, bukan tanda tubuhmu rusak.",
+   "words": 12
+  },
+  {
+   "shot": 8,
+   "start": 40.62,
+   "end": 44.04,
+   "speech_end": 44.04,
+   "text": "Kamu tim bersin sekali, atau tim bersin beruntun? Tulis di komentar!",
+   "words": 11
+  }
+ ]
+}
