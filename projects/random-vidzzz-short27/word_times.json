@@ -1,0 +1,991 @@
+{
+ "words": [
+  {
+   "shot": 0,
+   "i": 0,
+   "word": "Jari",
+   "start": 0.0,
+   "end": 0.3
+  },
+  {
+   "shot": 0,
+   "i": 1,
+   "word": "kram",
+   "start": 0.3,
+   "end": 0.48
+  },
+  {
+   "shot": 0,
+   "i": 2,
+   "word": "saat",
+   "start": 0.48,
+   "end": 0.66
+  },
+  {
+   "shot": 0,
+   "i": 3,
+   "word": "menulis",
+   "start": 0.66,
+   "end": 1.02
+  },
+  {
+   "shot": 0,
+   "i": 4,
+   "word": "lama",
+   "start": 1.02,
+   "end": 1.3
+  },
+  {
+   "shot": 0,
+   "i": 5,
+   "word": "bukan",
+   "start": 1.62,
+   "end": 1.72
+  },
+  {
+   "shot": 0,
+   "i": 6,
+   "word": "karena",
+   "start": 1.72,
+   "end": 2.02
+  },
+  {
+   "shot": 0,
+   "i": 7,
+   "word": "jarimu",
+   "start": 2.02,
+   "end": 2.24
+  },
+  {
+   "shot": 0,
+   "i": 8,
+   "word": "lemah,",
+   "start": 2.24,
+   "end": 2.58
+  },
+  {
+   "shot": 0,
+   "i": 9,
+   "word": "otot",
+   "start": 3.02,
+   "end": 3.18
+  },
+  {
+   "shot": 0,
+   "i": 10,
+   "word": "kecilnya",
+   "start": 3.18,
+   "end": 3.58
+  },
+  {
+   "shot": 0,
+   "i": 11,
+   "word": "kelelahan",
+   "start": 3.58,
+   "end": 4.02
+  },
+  {
+   "shot": 0,
+   "i": 12,
+   "word": "memegang",
+   "start": 4.02,
+   "end": 4.28
+  },
+  {
+   "shot": 0,
+   "i": 13,
+   "word": "posisi",
+   "start": 4.28,
+   "end": 4.56
+  },
+  {
+   "shot": 0,
+   "i": 14,
+   "word": "yang",
+   "start": 4.56,
+   "end": 4.74
+  },
+  {
+   "shot": 0,
+   "i": 15,
+   "word": "sama.",
+   "start": 4.74,
+   "end": 5.06
+  },
+  {
+   "shot": 1,
+   "i": 0,
+   "word": "Saat",
+   "start": 5.54,
+   "end": 5.8
+  },
+  {
+   "shot": 1,
+   "i": 1,
+   "word": "menulis,",
+   "start": 5.8,
+   "end": 6.24
+  },
+  {
+   "shot": 1,
+   "i": 2,
+   "word": "ibu",
+   "start": 6.42,
+   "end": 6.52
+  },
+  {
+   "shot": 1,
+   "i": 3,
+   "word": "jari,",
+   "start": 6.52,
+   "end": 6.82
+  },
+  {
+   "shot": 1,
+   "i": 4,
+   "word": "telunjuk,",
+   "start": 7.08,
+   "end": 7.44
+  },
+  {
+   "shot": 1,
+   "i": 5,
+   "word": "dan",
+   "start": 7.62,
+   "end": 7.64
+  },
+  {
+   "shot": 1,
+   "i": 6,
+   "word": "jari",
+   "start": 7.64,
+   "end": 7.88
+  },
+  {
+   "shot": 1,
+   "i": 7,
+   "word": "tengah",
+   "start": 7.88,
+   "end": 8.08
+  },
+  {
+   "shot": 1,
+   "i": 8,
+   "word": "mencengkeram",
+   "start": 8.08,
+   "end": 8.78
+  },
+  {
+   "shot": 1,
+   "i": 9,
+   "word": "pena,",
+   "start": 8.78,
+   "end": 9.32
+  },
+  {
+   "shot": 1,
+   "i": 10,
+   "word": "sementara",
+   "start": 9.32,
+   "end": 9.6
+  },
+  {
+   "shot": 1,
+   "i": 11,
+   "word": "otot",
+   "start": 9.6,
+   "end": 9.82
+  },
+  {
+   "shot": 1,
+   "i": 12,
+   "word": "lengan",
+   "start": 9.82,
+   "end": 10.06
+  },
+  {
+   "shot": 1,
+   "i": 13,
+   "word": "bawah",
+   "start": 10.06,
+   "end": 10.3
+  },
+  {
+   "shot": 1,
+   "i": 14,
+   "word": "mengarahkan",
+   "start": 10.3,
+   "end": 10.7
+  },
+  {
+   "shot": 1,
+   "i": 15,
+   "word": "gerakan",
+   "start": 10.7,
+   "end": 10.98
+  },
+  {
+   "shot": 1,
+   "i": 16,
+   "word": "halusnya.",
+   "start": 10.98,
+   "end": 11.54
+  },
+  {
+   "shot": 2,
+   "i": 0,
+   "word": "Makin",
+   "start": 11.92,
+   "end": 12.22
+  },
+  {
+   "shot": 2,
+   "i": 1,
+   "word": "keras",
+   "start": 12.22,
+   "end": 12.48
+  },
+  {
+   "shot": 2,
+   "i": 2,
+   "word": "cengkeraman",
+   "start": 12.48,
+   "end": 12.98
+  },
+  {
+   "shot": 2,
+   "i": 3,
+   "word": "dan",
+   "start": 13.2,
+   "end": 13.22
+  },
+  {
+   "shot": 2,
+   "i": 4,
+   "word": "makin",
+   "start": 13.22,
+   "end": 13.46
+  },
+  {
+   "shot": 2,
+   "i": 5,
+   "word": "lama",
+   "start": 13.46,
+   "end": 13.7
+  },
+  {
+   "shot": 2,
+   "i": 6,
+   "word": "tanpa",
+   "start": 13.7,
+   "end": 13.98
+  },
+  {
+   "shot": 2,
+   "i": 7,
+   "word": "jeda,",
+   "start": 13.98,
+   "end": 14.26
+  },
+  {
+   "shot": 2,
+   "i": 8,
+   "word": "otot",
+   "start": 14.7,
+   "end": 14.86
+  },
+  {
+   "shot": 2,
+   "i": 9,
+   "word": "bekerja",
+   "start": 14.86,
+   "end": 15.2
+  },
+  {
+   "shot": 2,
+   "i": 10,
+   "word": "berlebihan",
+   "start": 15.2,
+   "end": 15.72
+  },
+  {
+   "shot": 2,
+   "i": 11,
+   "word": "dan",
+   "start": 15.72,
+   "end": 16.0
+  },
+  {
+   "shot": 2,
+   "i": 12,
+   "word": "sulit",
+   "start": 16.0,
+   "end": 16.28
+  },
+  {
+   "shot": 2,
+   "i": 13,
+   "word": "rileks",
+   "start": 16.28,
+   "end": 16.5
+  },
+  {
+   "shot": 2,
+   "i": 14,
+   "word": "kembali.",
+   "start": 16.5,
+   "end": 16.96
+  },
+  {
+   "shot": 3,
+   "i": 0,
+   "word": "Kamu",
+   "start": 17.52,
+   "end": 17.76
+  },
+  {
+   "shot": 3,
+   "i": 1,
+   "word": "tim",
+   "start": 17.76,
+   "end": 17.88
+  },
+  {
+   "shot": 3,
+   "i": 2,
+   "word": "menulis",
+   "start": 17.88,
+   "end": 18.24
+  },
+  {
+   "shot": 3,
+   "i": 3,
+   "word": "santai,",
+   "start": 18.24,
+   "end": 18.68
+  },
+  {
+   "shot": 3,
+   "i": 4,
+   "word": "atau",
+   "start": 18.68,
+   "end": 19.12
+  },
+  {
+   "shot": 3,
+   "i": 5,
+   "word": "tim",
+   "start": 19.12,
+   "end": 19.44
+  },
+  {
+   "shot": 3,
+   "i": 6,
+   "word": "menggenggam",
+   "start": 19.44,
+   "end": 19.92
+  },
+  {
+   "shot": 3,
+   "i": 7,
+   "word": "pena",
+   "start": 19.92,
+   "end": 20.06
+  },
+  {
+   "shot": 3,
+   "i": 8,
+   "word": "sekuat",
+   "start": 20.06,
+   "end": 20.38
+  },
+  {
+   "shot": 3,
+   "i": 9,
+   "word": "tenaga?",
+   "start": 20.38,
+   "end": 20.8
+  },
+  {
+   "shot": 3,
+   "i": 10,
+   "word": "Yang",
+   "start": 21.04,
+   "end": 21.24
+  },
+  {
+   "shot": 3,
+   "i": 11,
+   "word": "tim",
+   "start": 21.24,
+   "end": 21.38
+  },
+  {
+   "shot": 3,
+   "i": 12,
+   "word": "sekuat",
+   "start": 21.38,
+   "end": 21.72
+  },
+  {
+   "shot": 3,
+   "i": 13,
+   "word": "tenaga,",
+   "start": 21.72,
+   "end": 22.06
+  },
+  {
+   "shot": 3,
+   "i": 14,
+   "word": "subscribe",
+   "start": 22.22,
+   "end": 22.5
+  },
+  {
+   "shot": 3,
+   "i": 15,
+   "word": "ya!",
+   "start": 22.5,
+   "end": 22.74
+  },
+  {
+   "shot": 4,
+   "i": 0,
+   "word": "Kram",
+   "start": 23.32,
+   "end": 23.56
+  },
+  {
+   "shot": 4,
+   "i": 1,
+   "word": "adalah",
+   "start": 23.56,
+   "end": 23.76
+  },
+  {
+   "shot": 4,
+   "i": 2,
+   "word": "kontraksi",
+   "start": 23.76,
+   "end": 24.3
+  },
+  {
+   "shot": 4,
+   "i": 3,
+   "word": "otot",
+   "start": 24.3,
+   "end": 24.52
+  },
+  {
+   "shot": 4,
+   "i": 4,
+   "word": "tiba-tiba",
+   "start": 24.7,
+   "end": 24.96
+  },
+  {
+   "shot": 4,
+   "i": 5,
+   "word": "yang",
+   "start": 24.96,
+   "end": 25.18
+  },
+  {
+   "shot": 4,
+   "i": 6,
+   "word": "tidak",
+   "start": 25.18,
+   "end": 25.44
+  },
+  {
+   "shot": 4,
+   "i": 7,
+   "word": "disengaja,",
+   "start": 25.44,
+   "end": 25.94
+  },
+  {
+   "shot": 4,
+   "i": 8,
+   "word": "bisa",
+   "start": 26.36,
+   "end": 26.54
+  },
+  {
+   "shot": 4,
+   "i": 9,
+   "word": "dipicu",
+   "start": 26.54,
+   "end": 26.88
+  },
+  {
+   "shot": 4,
+   "i": 10,
+   "word": "pemakaian",
+   "start": 26.88,
+   "end": 27.22
+  },
+  {
+   "shot": 4,
+   "i": 11,
+   "word": "berlebihan",
+   "start": 27.22,
+   "end": 27.82
+  },
+  {
+   "shot": 4,
+   "i": 12,
+   "word": "dan",
+   "start": 27.82,
+   "end": 28.02
+  },
+  {
+   "shot": 4,
+   "i": 13,
+   "word": "posisi",
+   "start": 28.02,
+   "end": 28.32
+  },
+  {
+   "shot": 4,
+   "i": 14,
+   "word": "yang",
+   "start": 28.32,
+   "end": 28.5
+  },
+  {
+   "shot": 4,
+   "i": 15,
+   "word": "dipertahankan",
+   "start": 28.5,
+   "end": 29.04
+  },
+  {
+   "shot": 4,
+   "i": 16,
+   "word": "lama.",
+   "start": 29.04,
+   "end": 29.28
+  },
+  {
+   "shot": 5,
+   "i": 0,
+   "word": "Kurang",
+   "start": 29.81,
+   "end": 30.1
+  },
+  {
+   "shot": 5,
+   "i": 1,
+   "word": "cairan",
+   "start": 30.1,
+   "end": 30.44
+  },
+  {
+   "shot": 5,
+   "i": 2,
+   "word": "juga",
+   "start": 30.44,
+   "end": 30.66
+  },
+  {
+   "shot": 5,
+   "i": 3,
+   "word": "bisa",
+   "start": 30.66,
+   "end": 30.96
+  },
+  {
+   "shot": 5,
+   "i": 4,
+   "word": "membuat",
+   "start": 30.96,
+   "end": 31.24
+  },
+  {
+   "shot": 5,
+   "i": 5,
+   "word": "otot",
+   "start": 31.24,
+   "end": 31.44
+  },
+  {
+   "shot": 5,
+   "i": 6,
+   "word": "lebih",
+   "start": 31.44,
+   "end": 31.68
+  },
+  {
+   "shot": 5,
+   "i": 7,
+   "word": "mudah",
+   "start": 31.68,
+   "end": 31.94
+  },
+  {
+   "shot": 5,
+   "i": 8,
+   "word": "kram,",
+   "start": 31.94,
+   "end": 32.18
+  },
+  {
+   "shot": 5,
+   "i": 9,
+   "word": "jadi",
+   "start": 32.66,
+   "end": 32.86
+  },
+  {
+   "shot": 5,
+   "i": 10,
+   "word": "istirahat,",
+   "start": 32.86,
+   "end": 33.6
+  },
+  {
+   "shot": 5,
+   "i": 11,
+   "word": "regangkan",
+   "start": 33.68,
+   "end": 33.96
+  },
+  {
+   "shot": 5,
+   "i": 12,
+   "word": "jari,",
+   "start": 33.96,
+   "end": 34.32
+  },
+  {
+   "shot": 5,
+   "i": 13,
+   "word": "dan",
+   "start": 34.54,
+   "end": 34.64
+  },
+  {
+   "shot": 5,
+   "i": 14,
+   "word": "longgarkan",
+   "start": 34.64,
+   "end": 35.16
+  },
+  {
+   "shot": 5,
+   "i": 15,
+   "word": "genggamanmu.",
+   "start": 35.16,
+   "end": 35.74
+  },
+  {
+   "shot": 6,
+   "i": 0,
+   "word": "Beda",
+   "start": 36.16,
+   "end": 36.4
+  },
+  {
+   "shot": 6,
+   "i": 1,
+   "word": "ceritanya",
+   "start": 36.4,
+   "end": 36.86
+  },
+  {
+   "shot": 6,
+   "i": 2,
+   "word": "bila",
+   "start": 37.04,
+   "end": 37.22
+  },
+  {
+   "shot": 6,
+   "i": 3,
+   "word": "tangan",
+   "start": 37.22,
+   "end": 37.58
+  },
+  {
+   "shot": 6,
+   "i": 4,
+   "word": "langsung",
+   "start": 37.58,
+   "end": 37.8
+  },
+  {
+   "shot": 6,
+   "i": 5,
+   "word": "mengejang",
+   "start": 37.8,
+   "end": 38.24
+  },
+  {
+   "shot": 6,
+   "i": 6,
+   "word": "setiap",
+   "start": 38.24,
+   "end": 38.7
+  },
+  {
+   "shot": 6,
+   "i": 7,
+   "word": "memegang",
+   "start": 38.7,
+   "end": 39.02
+  },
+  {
+   "shot": 6,
+   "i": 8,
+   "word": "pena,",
+   "start": 39.02,
+   "end": 39.24
+  },
+  {
+   "shot": 6,
+   "i": 9,
+   "word": "itu",
+   "start": 39.76,
+   "end": 39.86
+  },
+  {
+   "shot": 6,
+   "i": 10,
+   "word": "bisa",
+   "start": 39.86,
+   "end": 40.06
+  },
+  {
+   "shot": 6,
+   "i": 11,
+   "word": "jadi",
+   "start": 40.06,
+   "end": 40.34
+  },
+  {
+   "shot": 6,
+   "i": 12,
+   "word": "writer's",
+   "start": 40.34,
+   "end": 40.84
+  },
+  {
+   "shot": 6,
+   "i": 13,
+   "word": "cramp,",
+   "start": 40.84,
+   "end": 41.04
+  },
+  {
+   "shot": 6,
+   "i": 14,
+   "word": "gangguan",
+   "start": 41.36,
+   "end": 41.66
+  },
+  {
+   "shot": 6,
+   "i": 15,
+   "word": "gerakan",
+   "start": 41.66,
+   "end": 41.88
+  },
+  {
+   "shot": 6,
+   "i": 16,
+   "word": "dari",
+   "start": 41.88,
+   "end": 42.16
+  },
+  {
+   "shot": 6,
+   "i": 17,
+   "word": "otak.",
+   "start": 42.16,
+   "end": 42.48
+  },
+  {
+   "shot": 7,
+   "i": 0,
+   "word": "Jadi",
+   "start": 42.96,
+   "end": 43.16
+  },
+  {
+   "shot": 7,
+   "i": 1,
+   "word": "kram",
+   "start": 43.42,
+   "end": 43.52
+  },
+  {
+   "shot": 7,
+   "i": 2,
+   "word": "biasa",
+   "start": 43.52,
+   "end": 43.86
+  },
+  {
+   "shot": 7,
+   "i": 3,
+   "word": "setelah",
+   "start": 43.86,
+   "end": 44.18
+  },
+  {
+   "shot": 7,
+   "i": 4,
+   "word": "menulis",
+   "start": 44.18,
+   "end": 44.46
+  },
+  {
+   "shot": 7,
+   "i": 5,
+   "word": "lama",
+   "start": 44.46,
+   "end": 44.72
+  },
+  {
+   "shot": 7,
+   "i": 6,
+   "word": "umumnya",
+   "start": 44.72,
+   "end": 45.18
+  },
+  {
+   "shot": 7,
+   "i": 7,
+   "word": "sinyal",
+   "start": 45.18,
+   "end": 45.68
+  },
+  {
+   "shot": 7,
+   "i": 8,
+   "word": "lelah,",
+   "start": 45.68,
+   "end": 46.04
+  },
+  {
+   "shot": 7,
+   "i": 9,
+   "word": "bukan",
+   "start": 46.04,
+   "end": 46.28
+  },
+  {
+   "shot": 7,
+   "i": 10,
+   "word": "tanda",
+   "start": 46.28,
+   "end": 46.52
+  },
+  {
+   "shot": 7,
+   "i": 11,
+   "word": "jarimu",
+   "start": 46.52,
+   "end": 46.78
+  },
+  {
+   "shot": 7,
+   "i": 12,
+   "word": "rusak",
+   "start": 46.78,
+   "end": 47.12
+  },
+  {
+   "shot": 7,
+   "i": 13,
+   "word": "permanen.",
+   "start": 47.12,
+   "end": 47.72
+  },
+  {
+   "shot": 8,
+   "i": 0,
+   "word": "Kamu",
+   "start": 48.06,
+   "end": 48.36
+  },
+  {
+   "shot": 8,
+   "i": 1,
+   "word": "tim",
+   "start": 48.36,
+   "end": 48.48
+  },
+  {
+   "shot": 8,
+   "i": 2,
+   "word": "menulis",
+   "start": 48.48,
+   "end": 48.84
+  },
+  {
+   "shot": 8,
+   "i": 3,
+   "word": "santai,",
+   "start": 48.84,
+   "end": 49.26
+  },
+  {
+   "shot": 8,
+   "i": 4,
+   "word": "atau",
+   "start": 49.26,
+   "end": 49.62
+  },
+  {
+   "shot": 8,
+   "i": 5,
+   "word": "tim",
+   "start": 49.62,
+   "end": 49.9
+  },
+  {
+   "shot": 8,
+   "i": 6,
+   "word": "menggenggam",
+   "start": 49.9,
+   "end": 50.36
+  },
+  {
+   "shot": 8,
+   "i": 7,
+   "word": "sekuat",
+   "start": 50.36,
+   "end": 50.62
+  },
+  {
+   "shot": 8,
+   "i": 8,
+   "word": "tenaga?",
+   "start": 50.62,
+   "end": 51.04
+  },
+  {
+   "shot": 8,
+   "i": 9,
+   "word": "Tulis",
+   "start": 51.22,
+   "end": 51.42
+  },
+  {
+   "shot": 8,
+   "i": 10,
+   "word": "di",
+   "start": 51.42,
+   "end": 51.52
+  },
+  {
+   "shot": 8,
+   "i": 11,
+   "word": "komentar!",
+   "start": 51.52,
+   "end": 51.86
+  }
+ ]
+}

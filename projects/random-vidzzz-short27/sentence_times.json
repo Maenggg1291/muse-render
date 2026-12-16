@@ -1,0 +1,92 @@
+{
+ "fps": 30,
+ "duration": 52.189,
+ "speech_end": 51.86,
+ "estimated": false,
+ "cuts": [
+  0.0,
+  5.29,
+  11.75,
+  17.23,
+  22.93,
+  29.59,
+  35.88,
+  42.64,
+  47.84,
+  52.189
+ ],
+ "sentences": [
+  {
+   "shot": 0,
+   "start": 0.0,
+   "end": 5.06,
+   "speech_end": 5.06,
+   "text": "Jari kram saat menulis lama bukan karena jarimu lemah, otot kecilnya kelelahan memegang posisi yang sama.",
+   "words": 16
+  },
+  {
+   "shot": 1,
+   "start": 5.54,
+   "end": 11.54,
+   "speech_end": 11.54,
+   "text": "Saat menulis, ibu jari, telunjuk, dan jari tengah mencengkeram pena, sementara otot lengan bawah mengarahkan gerakan halusnya.",
+   "words": 17
+  },
+  {
+   "shot": 2,
+   "start": 11.92,
+   "end": 16.96,
+   "speech_end": 16.96,
+   "text": "Makin keras cengkeraman dan makin lama tanpa jeda, otot bekerja berlebihan dan sulit rileks kembali.",
+   "words": 15
+  },
+  {
+   "shot": 3,
+   "start": 17.52,
+   "end": 22.74,
+   "speech_end": 22.74,
+   "text": "Kamu tim menulis santai, atau tim menggenggam pena sekuat tenaga? Yang tim sekuat tenaga, subscribe ya!",
+   "words": 16
+  },
+  {
+   "shot": 4,
+   "start": 23.32,
+   "end": 29.28,
+   "speech_end": 29.28,
+   "text": "Kram adalah kontraksi otot tiba-tiba yang tidak disengaja, bisa dipicu pemakaian berlebihan dan posisi yang dipertahankan lama.",
+   "words": 17
+  },
+  {
+   "shot": 5,
+   "start": 29.81,
+   "end": 35.74,
+   "speech_end": 35.74,
+   "text": "Kurang cairan juga bisa membuat otot lebih mudah kram, jadi istirahat, regangkan jari, dan longgarkan genggamanmu.",
+   "words": 16
+  },
+  {
+   "shot": 6,
+   "start": 36.16,
+   "end": 42.48,
+   "speech_end": 42.48,
+   "text": "Beda ceritanya bila tangan langsung mengejang setiap memegang pena, itu bisa jadi writer's cramp, gangguan gerakan dari otak.",
+   "words": 18
+  },
+  {
+   "shot": 7,
+   "start": 42.96,
+   "end": 47.72,
+   "speech_end": 47.72,
+   "text": "Jadi kram biasa setelah menulis lama umumnya sinyal lelah, bukan tanda jarimu rusak permanen.",
+   "words": 14
+  },
+  {
+   "shot": 8,
+   "start": 48.06,
+   "end": 51.86,
+   "speech_end": 51.86,
+   "text": "Kamu tim menulis santai, atau tim menggenggam sekuat tenaga? Tulis di komentar!",
+   "words": 12
+  }
+ ]
+}
