@@ -2443,8 +2443,8 @@ def finish(c, t, u, mood="golden", label="", pan=0.0, zoom=None, shake=0.0,
     if zoom > 1.001 or shake > 0:
         w2, h2 = int(WIDTH * zoom), int(HEIGHT * zoom)
         big = c.resize((w2, h2), Image.Resampling.BILINEAR)
-        sx = int((w2 - WIDTH) / 2 + (math.sin(t * 39) * shake * 7 if shake else 0))
-        sy = int((h2 - HEIGHT) / 2 + (math.cos(t * 34) * shake * 5 if shake else 0))
+        sx = int((w2 - WIDTH) / 2 + (math.sin(t * 13) * shake * 4 if shake else 0))
+        sy = int((h2 - HEIGHT) / 2 + (math.cos(t * 11) * shake * 3 if shake else 0))
         sx = max(0, min(w2 - WIDTH, sx)); sy = max(0, min(h2 - HEIGHT, sy))
         c = big.crop((sx, sy, sx + WIDTH, sy + HEIGHT))
     if label:
