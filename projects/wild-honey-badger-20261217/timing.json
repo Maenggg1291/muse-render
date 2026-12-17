@@ -1,0 +1,315 @@
+{
+ "scenes": [
+  {
+   "id": "n01",
+   "audioSec": 17.698,
+   "startSec": 0.0,
+   "durSec": 18.378
+  },
+  {
+   "id": "n02",
+   "audioSec": 17.254,
+   "startSec": 18.378,
+   "durSec": 17.934
+  },
+  {
+   "id": "n03",
+   "audioSec": 17.654,
+   "startSec": 36.312,
+   "durSec": 18.334
+  },
+  {
+   "id": "n04",
+   "audioSec": 18.187,
+   "startSec": 54.645,
+   "durSec": 18.867
+  },
+  {
+   "id": "n05",
+   "audioSec": 17.12,
+   "startSec": 73.512,
+   "durSec": 17.8
+  },
+  {
+   "id": "n06",
+   "audioSec": 17.92,
+   "startSec": 91.313,
+   "durSec": 18.6
+  },
+  {
+   "id": "n35",
+   "audioSec": 19.298,
+   "startSec": 109.913,
+   "durSec": 19.978
+  },
+  {
+   "id": "n07",
+   "audioSec": 18.765,
+   "startSec": 129.891,
+   "durSec": 19.445
+  },
+  {
+   "id": "n08",
+   "audioSec": 18.054,
+   "startSec": 149.336,
+   "durSec": 18.734
+  },
+  {
+   "id": "n36",
+   "audioSec": 17.742,
+   "startSec": 168.069,
+   "durSec": 18.422
+  },
+  {
+   "id": "n09",
+   "audioSec": 18.142,
+   "startSec": 186.492,
+   "durSec": 18.822
+  },
+  {
+   "id": "n10",
+   "audioSec": 16.898,
+   "startSec": 205.314,
+   "durSec": 17.578
+  },
+  {
+   "id": "n11",
+   "audioSec": 19.209,
+   "startSec": 222.892,
+   "durSec": 19.889
+  },
+  {
+   "id": "n12",
+   "audioSec": 16.987,
+   "startSec": 242.782,
+   "durSec": 17.667
+  },
+  {
+   "id": "n13",
+   "audioSec": 17.076,
+   "startSec": 260.449,
+   "durSec": 17.756
+  },
+  {
+   "id": "n37",
+   "audioSec": 18.72,
+   "startSec": 278.204,
+   "durSec": 19.4
+  },
+  {
+   "id": "n14",
+   "audioSec": 16.942,
+   "startSec": 297.605,
+   "durSec": 17.622
+  },
+  {
+   "id": "n15",
+   "audioSec": 17.698,
+   "startSec": 315.227,
+   "durSec": 18.378
+  },
+  {
+   "id": "n19",
+   "audioSec": 15.742,
+   "startSec": 333.605,
+   "durSec": 16.422
+  },
+  {
+   "id": "n16",
+   "audioSec": 17.52,
+   "startSec": 350.028,
+   "durSec": 18.2
+  },
+  {
+   "id": "n17",
+   "audioSec": 16.098,
+   "startSec": 368.228,
+   "durSec": 16.778
+  },
+  {
+   "id": "n18",
+   "audioSec": 19.209,
+   "startSec": 385.006,
+   "durSec": 19.889
+  },
+  {
+   "id": "n38",
+   "audioSec": 19.12,
+   "startSec": 404.895,
+   "durSec": 19.8
+  },
+  {
+   "id": "n20",
+   "audioSec": 16.409,
+   "startSec": 424.696,
+   "durSec": 17.089
+  },
+  {
+   "id": "n21",
+   "audioSec": 18.187,
+   "startSec": 441.785,
+   "durSec": 18.867
+  },
+  {
+   "id": "n22",
+   "audioSec": 18.009,
+   "startSec": 460.652,
+   "durSec": 18.689
+  },
+  {
+   "id": "n23",
+   "audioSec": 18.942,
+   "startSec": 479.341,
+   "durSec": 19.622
+  },
+  {
+   "id": "n24",
+   "audioSec": 16.987,
+   "startSec": 498.963,
+   "durSec": 17.667
+  },
+  {
+   "id": "n25",
+   "audioSec": 18.631,
+   "startSec": 516.63,
+   "durSec": 19.311
+  },
+  {
+   "id": "n39",
+   "audioSec": 20.854,
+   "startSec": 535.942,
+   "durSec": 21.534
+  },
+  {
+   "id": "n26",
+   "audioSec": 17.787,
+   "startSec": 557.475,
+   "durSec": 18.467
+  },
+  {
+   "id": "n27",
+   "audioSec": 20.409,
+   "startSec": 575.942,
+   "durSec": 21.089
+  },
+  {
+   "id": "n40",
+   "audioSec": 18.231,
+   "startSec": 597.031,
+   "durSec": 18.911
+  },
+  {
+   "id": "n28",
+   "audioSec": 17.787,
+   "startSec": 615.943,
+   "durSec": 18.467
+  },
+  {
+   "id": "n29",
+   "audioSec": 18.942,
+   "startSec": 634.41,
+   "durSec": 19.622
+  },
+  {
+   "id": "n30",
+   "audioSec": 16.631,
+   "startSec": 654.032,
+   "durSec": 17.311
+  },
+  {
+   "id": "n31",
+   "audioSec": 15.298,
+   "startSec": 671.344,
+   "durSec": 15.978
+  },
+  {
+   "id": "n41",
+   "audioSec": 17.209,
+   "startSec": 687.322,
+   "durSec": 17.889
+  },
+  {
+   "id": "n32",
+   "audioSec": 18.098,
+   "startSec": 705.211,
+   "durSec": 18.778
+  },
+  {
+   "id": "n33",
+   "audioSec": 14.498,
+   "startSec": 723.989,
+   "durSec": 15.178
+  },
+  {
+   "id": "n42",
+   "audioSec": 17.831,
+   "startSec": 739.167,
+   "durSec": 18.511
+  },
+  {
+   "id": "n34",
+   "audioSec": 15.787,
+   "startSec": 757.679,
+   "durSec": 16.467
+  }
+ ],
+ "totalSec": 774.146,
+ "fps": 24,
+ "chapters": [
+  {
+   "label": "The Grab",
+   "sec": 0.0,
+   "stamp": "0:00"
+  },
+  {
+   "label": "Meet the Ratel",
+   "sec": 36.312,
+   "stamp": "0:36"
+  },
+  {
+   "label": "The Leopard Waits",
+   "sec": 129.891,
+   "stamp": "2:09"
+  },
+  {
+   "label": "The Ambush",
+   "sec": 186.492,
+   "stamp": "3:06"
+  },
+  {
+   "label": "Skin That Turns",
+   "sec": 205.314,
+   "stamp": "3:25"
+  },
+  {
+   "label": "Armor Tested",
+   "sec": 315.227,
+   "stamp": "5:15"
+  },
+  {
+   "label": "Team Leopard or Team Honey Badger?",
+   "sec": 333.605,
+   "stamp": "5:33"
+  },
+  {
+   "label": "Mistake Number Two: The Tree",
+   "sec": 424.696,
+   "stamp": "7:04"
+  },
+  {
+   "label": "The Counterattack",
+   "sec": 460.652,
+   "stamp": "7:40"
+  },
+  {
+   "label": "Who Lets Go First?",
+   "sec": 615.943,
+   "stamp": "10:15"
+  },
+  {
+   "label": "The Meal That Bites Back",
+   "sec": 705.211,
+   "stamp": "11:45"
+  }
+ ]
+}
