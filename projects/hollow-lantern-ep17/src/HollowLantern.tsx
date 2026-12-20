@@ -351,7 +351,7 @@ const Casewall: React.FC<{ frame: number; dur: number; closing?: boolean }> = ({
             <rect x="-132" y="-118" width="264" height="300" fill="#e9e4d6" />
             <rect x="-114" y="-100" width="228" height="216" fill="#0d1c33" />
             {c.kind === "house" && <g transform="translate(0 110) scale(0.26)"><House x={0} y={0} frame={frame} /></g>}
-            {c.kind === "choir" && <g transform="translate(-403 -30) scale(0.42)"><Choir frame={frame} y={240} s={0.9} spread={0.62} /></g>}
+            {c.kind === "choir" && <g transform="translate(-403 10) scale(0.42)"><Choir frame={frame} y={240} s={1.35} spread={0.42} /></g>}
             {c.kind === "book" && <g transform="translate(0 6) scale(1.15)"><path d="M0,-40 L-84,-62 L-84,52 L0,74 Z" fill="#e9dfc8" /><path d="M0,-40 L84,-62 L84,52 L0,74 Z" fill="#ded0ae" /><path d="M0,-40 L-84,-62 L-84,52 L0,74 L84,52 L84,-62 Z" fill="none" stroke="#4a3b26" strokeWidth="7" />{[-34,-8,18].map((ly,j) => <g key={j} stroke="#5a4a33" strokeWidth="6"><line x1="-64" y1={ly} x2="-16" y2={ly + 10} /><line x1="16" y1={ly + 10} x2="64" y2={ly} /></g>)}</g>}
             {c.kind === "door" && <g><rect x="-52" y="-92" width="104" height="208" fill="#24382e" stroke="#141f19" strokeWidth="7" /><circle cx="0" cy="-34" r="34" fill="none" stroke="#1d4630" strokeWidth="20" /><circle cx="34" cy="28" r="8" fill="#c8a24a" /><rect x="-52" y="104" width="104" height="10" fill="#ffb84d" opacity="0.9" /></g>}
             {c.kind === "lantern" && <g><Fir x={-72} groundY={110} h={180} /><Fir x={78} groundY={110} h={160} /><Lantern x={0} y={0} s={0.72} frame={frame} /></g>}
@@ -451,7 +451,7 @@ const DoorScene: React.FC<{ frame: number; dur: number }> = ({ frame, dur }) => 
           <circle cx="0" cy="-250" r="105" fill="none" stroke="#1d4630" strokeWidth="44" opacity="0.95" />
           <circle cx="248" cy="60" r="30" fill="#c8a24a" /><circle cx="248" cy="60" r="62" fill="url(#amberGlow)" opacity={0.7 * pulse(frame, 5)} />
           <rect x="-330" y="512" width="660" height="26" fill="#ffb84d" opacity={0.95 * pulse(frame, 2)} />
-          <g fill="#dfe8f2" opacity="0.55" filter="url(#blur14)"><ellipse cx="-260" cy="-420" rx="150" ry="80" /><ellipse cx="260" cy="-420" rx="150" ry="80" /></g>
+          <g fill="#dfe8f2" opacity="0.22" filter="url(#blur14)"><ellipse cx="-200" cy="-380" rx="110" ry="46" /><ellipse cx="200" cy="-380" rx="110" ry="46" /></g>
         </g>
         <Lantern x={300} y={860} s={1.0} frame={frame} />
         <Lantern x={1620} y={860} s={1.0} frame={frame} />
