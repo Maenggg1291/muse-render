@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tanda Tangan Nonce Synmerco — Phantom</title>
+<style>body{font-family:system-ui,sans-serif;background:#111;color:#eee;margin:0;padding:20px}main{max-width:560px;margin:auto}textarea,input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #444;background:#1c1c1c;color:#eee;margin:8px 0 16px}button{width:100%;padding:14px;border:0;border-radius:12px;background:#ab9ff2;color:#111;font-weight:700;font-size:16px;margin:6px 0}.out{word-break:break-all;background:#1c1c1c;padding:12px;border-radius:10px;min-height:24px;white-space:pre-wrap}.warn{color:#ffd479}.ok{color:#7ee2a0;font-weight:700}</style></head>
+<body><main>
+<h2>Tanda Tangan Nonce Synmerco</h2>
+<p>Halaman ini hanya meminta <b>tanda tangan pesan gratis</b> di Phantom. Bukan transaksi, tanpa gas, tidak ada dana berpindah. Jangan pernah memasukkan seed phrase/private key.</p>
+<label>Nonce dari Muse (berlaku 10 menit)</label>
+<input id="nonce" autocomplete="off" placeholder="tempel nonce di sini">
+<button id="sign">Sambungkan Phantom &amp; Tanda Tangani</button>
+<p>Alamat publik Solana:</p><div class="out" id="addr">—</div>
+<p>Pesan yang ditandatangani:</p><div class="out" id="msg">—</div>
+<p>Tanda tangan (base58):</p><div class="out" id="sig">—</div>
+<p>Hasil JSON (salin ini ke Muse):</p>
+<textarea id="json" rows="6" readonly placeholder="Hasil muncul di sini sesudah tanda tangan berhasil"></textarea>
+<button id="copy">Salin Hasil untuk Dikirim ke Muse</button>
+<p class="warn" id="status"></p>
+</main>
+<script>
+var AGENT='did:key:ff98a4a5-4b55-43';
+var B58='123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+function b58encode(bytes){
+  if(!bytes||!bytes.length)return '';
+  var zeros=0;while(zeros<bytes.length&&bytes[zeros]===0)zeros++;
+  var digits=[0];
+  for(var i=zeros;i<bytes.length;i++){
+    var carry=bytes[i];
+    for(var j=0;j<digits.length;j++){carry+=digits[j]<<8;digits[j]=carry%58;carry=(carry/58)|0;}
+    while(carry){digits.push(carry%58);carry=(carry/58)|0;}
+  }
+  var s='';for(var k=0;k<zeros;k++)s+='1';
+  for(var m=digits.length-1;m>=0;m--)s+=B58[digits[m]];
+  return s;
+}
+function toBytes(sig){
+  if(!sig)return null;
+  if(typeof sig==='string')return null; // already base58
+  if(sig instanceof Uint8Array)return sig;
+  if(sig instanceof ArrayBuffer)return new Uint8Array(sig);
+  if(Array.isArray(sig))return new Uint8Array(sig);
+  if(Array.isArray(sig.data))return new Uint8Array(sig.data); // {type:'Buffer',data:[...]}
+  if(typeof sig==='object'){
+    var vals=Object.keys(sig).sort(function(a,b){return a-b;}).map(function(k){return sig[k];});
+    if(vals.length&&vals.every(function(v){return typeof v==='number';}))return new Uint8Array(vals);
+  }
+  return null;
+}
+function sigToBase58(signed){
+  var raw=(signed&&signed.signature!==undefined)?signed.signature:signed;
+  if(typeof raw==='string'&&raw.length>40)return raw;
+  var bytes=toBytes(raw);
+  if(!bytes||!bytes.length)throw new Error('Format tanda tangan tidak dikenal: '+Object.prototype.toString.call(raw));
+  return b58encode(bytes);
+}
+var result=null;
+function el(id){return document.getElementById(id);}
+function setStatus(t,ok){var st=el('status');st.textContent=t;st.className=ok?'ok':'warn';}
+window.onerror=function(m){setStatus('Error halaman: '+m);};
+var qNonce=new URLSearchParams(location.search).get('nonce');
+if(qNonce)el('nonce').value=qNonce;
+try{
+  var saved=localStorage.getItem('synmerco-sign-result');
+  if(saved){result=JSON.parse(saved);el('addr').textContent=result.address;el('msg').textContent=result.message;el('sig').textContent=result.signature;el('json').value=saved;setStatus('Hasil tanda tangan sebelumnya dimuat. Bila nonce-nya sudah basi, tanda tangani nonce baru.',true);}
+}catch(e){}
+el('sign').onclick=async function(){
+  var nonce=el('nonce').value.trim();
+  if(!nonce){setStatus('Nonce kosong — minta nonce segar ke Muse dulu.');return;}
+  var provider=(window.phantom&&window.phantom.solana)||window.solana;
+  if(!provider||!provider.isPhantom){setStatus('Phantom tidak terdeteksi. Buka halaman ini dari browser di dalam aplikasi Phantom.');return;}
+  try{
+    setStatus('Menyambungkan Phantom…');
+    var resp=await provider.connect();
+    var address=(resp&&resp.publicKey)?resp.publicKey.toString():(provider.publicKey?provider.publicKey.toString():'');
+    var message='Synmerco payout wallet verification\nAgent: '+AGENT+'\nNonce: '+nonce;
+    el('addr').textContent=address||'—';
+    el('msg').textContent=message;
+    setStatus('Menunggu persetujuan tanda tangan di Phantom — ketuk Konfirmasi…');
+    var signed=await provider.signMessage(new TextEncoder().encode(message),'utf8');
+    var signature=sigToBase58(signed);
+    if(signed&&signed.publicKey)address=signed.publicKey.toString();
+    result={agentDid:AGENT,chainType:'solana',address:address,message:message,signature:signature,nonce:nonce};
+    el('addr').textContent=address;
+    el('sig').textContent=signature;
+    el('json').value=JSON.stringify(result);
+    try{localStorage.setItem('synmerco-sign-result',JSON.stringify(result));}catch(e){}
+    setStatus('BERHASIL. Ketuk Salin Hasil lalu tempel ke chat Muse segera (nonce 10 menit).',true);
+  }catch(e){
+    var detail=(e&&(e.message||e.code))?(e.message||'')+(e.code?' (kode '+e.code+')':''):String(e);
+    setStatus('Gagal/dibatalkan: '+detail+'. Coba ketuk tombol lagi; bila tetap gagal, kirim tangkapan layar pesan ini ke Muse.');
+  }
+};
+el('copy').onclick=async function(){
+  if(!result){setStatus('Belum ada hasil tanda tangan.');return;}
+  var text=JSON.stringify(result);
+  el('json').value=text;el('json').focus();el('json').select();
+  try{await navigator.clipboard.writeText(text);setStatus('Tersalin. Tempel ke chat Muse sekarang.',true);}
+  catch(e){
+    try{document.execCommand('copy');setStatus('Tersalin. Tempel ke chat Muse sekarang.',true);}
+    catch(e2){setStatus('Salin manual: tekan lama kotak Hasil JSON di atas lalu Salin.');}
+  }
+};
+</script></body></html>
