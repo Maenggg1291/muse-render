@@ -1,13 +1,17 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tanda Tangan Nonce Synmerco — Phantom</title>
-<style>body{font-family:system-ui,sans-serif;background:#111;color:#eee;margin:0;padding:20px}main{max-width:560px;margin:auto}textarea,input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #444;background:#1c1c1c;color:#eee;margin:8px 0 16px}button{width:100%;padding:14px;border:0;border-radius:12px;background:#ab9ff2;color:#111;font-weight:700;font-size:16px;margin:6px 0}.out{word-break:break-all;background:#1c1c1c;padding:12px;border-radius:10px;min-height:24px;white-space:pre-wrap}.warn{color:#ffd479}.ok{color:#7ee2a0;font-weight:700}</style></head>
+<style>body{font-family:system-ui,sans-serif;background:#111;color:#eee;margin:0;padding:20px}main{max-width:560px;margin:auto}textarea,input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #444;background:#1c1c1c;color:#eee;margin:8px 0 16px}button{width:100%;padding:14px;border:0;border-radius:12px;background:#ab9ff2;color:#111;font-weight:700;font-size:16px;margin:6px 0}button:disabled{background:#555;color:#999}.out{word-break:break-all;background:#1c1c1c;padding:12px;border-radius:10px;min-height:24px;white-space:pre-wrap}.warn{color:#ffd479}.ok{color:#7ee2a0;font-weight:700}.step{font-weight:700;margin-top:18px}</style></head>
 <body><main>
 <h2>Tanda Tangan Nonce Synmerco</h2>
 <p>Halaman ini hanya meminta <b>tanda tangan pesan gratis</b> di Phantom. Bukan transaksi, tanpa gas, tidak ada dana berpindah. Jangan pernah memasukkan seed phrase/private key.</p>
 <label>Nonce dari Muse (berlaku 10 menit)</label>
 <input id="nonce" autocomplete="off" placeholder="tempel nonce di sini">
-<button id="sign">Sambungkan Phantom &amp; Tanda Tangani</button>
+<p class="step">Langkah 1 — sambungkan wallet</p>
+<button id="connect">1. Sambungkan Phantom</button>
+<p class="step">Langkah 2 — tanda tangani (ketukan terpisah)</p>
+<button id="sign" disabled>2. Tanda Tangani Pesan</button>
+<button id="signAlt" disabled style="background:#3a3a3a;color:#eee;font-size:14px">Cadangan: tanda tangani via request()</button>
 <p>Alamat publik Solana:</p><div class="out" id="addr">—</div>
 <p>Pesan yang ditandatangani:</p><div class="out" id="msg">—</div>
 <p>Tanda tangan (base58):</p><div class="out" id="sig">—</div>
@@ -15,6 +19,7 @@
 <textarea id="json" rows="6" readonly placeholder="Hasil muncul di sini sesudah tanda tangan berhasil"></textarea>
 <button id="copy">Salin Hasil untuk Dikirim ke Muse</button>
 <p class="warn" id="status"></p>
+<p style="color:#888;font-size:12px" id="diag"></p>
 </main>
 <script>
 var AGENT='did:key:ff98a4a5-4b55-43';
@@ -34,11 +39,11 @@ function b58encode(bytes){
 }
 function toBytes(sig){
   if(!sig)return null;
-  if(typeof sig==='string')return null; // already base58
+  if(typeof sig==='string')return null;
   if(sig instanceof Uint8Array)return sig;
   if(sig instanceof ArrayBuffer)return new Uint8Array(sig);
   if(Array.isArray(sig))return new Uint8Array(sig);
-  if(Array.isArray(sig.data))return new Uint8Array(sig.data); // {type:'Buffer',data:[...]}
+  if(Array.isArray(sig.data))return new Uint8Array(sig.data);
   if(typeof sig==='object'){
     var vals=Object.keys(sig).sort(function(a,b){return a-b;}).map(function(k){return sig[k];});
     if(vals.length&&vals.every(function(v){return typeof v==='number';}))return new Uint8Array(vals);
@@ -52,30 +57,75 @@ function sigToBase58(signed){
   if(!bytes||!bytes.length)throw new Error('Format tanda tangan tidak dikenal: '+Object.prototype.toString.call(raw));
   return b58encode(bytes);
 }
-var result=null;
+var result=null, provider=null, address='';
 function el(id){return document.getElementById(id);}
 function setStatus(t,ok){var st=el('status');st.textContent=t;st.className=ok?'ok':'warn';}
+function diag(t){el('diag').textContent=t;}
 window.onerror=function(m){setStatus('Error halaman: '+m);};
+function getProvider(){
+  var p=(window.phantom&&window.phantom.solana)||null;
+  if(p&&p.isPhantom)return p;
+  if(window.solana&&window.solana.isPhantom)return window.solana;
+  return null;
+}
+function withTimeout(promise,ms,label){
+  return Promise.race([promise,new Promise(function(_,rej){
+    setTimeout(function(){rej(new Error(label+' tidak menjawab dalam '+(ms/1000)+' detik (promise macet di Phantom)'));},ms);
+  })]);
+}
 var qNonce=new URLSearchParams(location.search).get('nonce');
 if(qNonce)el('nonce').value=qNonce;
 try{
   var saved=localStorage.getItem('synmerco-sign-result');
   if(saved){result=JSON.parse(saved);el('addr').textContent=result.address;el('msg').textContent=result.message;el('sig').textContent=result.signature;el('json').value=saved;setStatus('Hasil tanda tangan sebelumnya dimuat. Bila nonce-nya sudah basi, tanda tangani nonce baru.',true);}
 }catch(e){}
-el('sign').onclick=async function(){
+provider=getProvider();
+diag('Provider: '+(provider?('phantom.solana terdeteksi, isConnected='+!!provider.isConnected+', signMessage='+(typeof provider.signMessage)+', request='+(typeof provider.request)):'TIDAK terdeteksi — buka dari browser dalam aplikasi Phantom'));
+if(provider&&provider.isConnected&&provider.publicKey){
+  address=provider.publicKey.toString();
+  el('addr').textContent=address;
+  el('sign').disabled=false;el('signAlt').disabled=false;
+  setStatus('Phantom sudah tersambung. Langsung ke Langkah 2.',true);
+}
+el('connect').onclick=async function(){
+  provider=getProvider();
+  if(!provider){setStatus('Phantom tidak terdeteksi. Buka halaman ini dari browser di dalam aplikasi Phantom.');return;}
+  try{
+    setStatus('Menyambungkan Phantom — setujui bila diminta…');
+    var resp;
+    try{ resp=await withTimeout(provider.connect({onlyIfTrusted:true}),8000,'connect(onlyIfTrusted)'); }
+    catch(e1){ resp=await withTimeout(provider.connect(),30000,'connect'); }
+    address=(resp&&resp.publicKey)?resp.publicKey.toString():(provider.publicKey?provider.publicKey.toString():'');
+    el('addr').textContent=address||'—';
+    el('sign').disabled=false;el('signAlt').disabled=false;
+    diag('Tersambung: '+address+' | isConnected='+!!provider.isConnected);
+    setStatus('Tersambung. Sekarang ketuk tombol Langkah 2 untuk tanda tangan.',true);
+  }catch(e){
+    setStatus('Gagal menyambungkan: '+((e&&e.message)||e)+'. Coba ketuk lagi.');
+  }
+};
+async function doSign(useRequest){
   var nonce=el('nonce').value.trim();
   if(!nonce){setStatus('Nonce kosong — minta nonce segar ke Muse dulu.');return;}
-  var provider=(window.phantom&&window.phantom.solana)||window.solana;
-  if(!provider||!provider.isPhantom){setStatus('Phantom tidak terdeteksi. Buka halaman ini dari browser di dalam aplikasi Phantom.');return;}
+  provider=getProvider();
+  if(!provider){setStatus('Phantom tidak terdeteksi. Buka dari browser dalam aplikasi Phantom.');return;}
+  if(!provider.isConnected||!provider.publicKey){
+    setStatus('Belum tersambung — ketuk Langkah 1 dulu, tunggu sampai alamat tampil, baru Langkah 2.');
+    return;
+  }
+  address=provider.publicKey.toString();
+  var message='Synmerco payout wallet verification\nAgent: '+AGENT+'\nNonce: '+nonce;
+  el('addr').textContent=address;
+  el('msg').textContent=message;
+  var encoded=new TextEncoder().encode(message);
   try{
-    setStatus('Menyambungkan Phantom…');
-    var resp=await provider.connect();
-    var address=(resp&&resp.publicKey)?resp.publicKey.toString():(provider.publicKey?provider.publicKey.toString():'');
-    var message='Synmerco payout wallet verification\nAgent: '+AGENT+'\nNonce: '+nonce;
-    el('addr').textContent=address||'—';
-    el('msg').textContent=message;
     setStatus('Menunggu persetujuan tanda tangan di Phantom — ketuk Konfirmasi…');
-    var signed=await provider.signMessage(new TextEncoder().encode(message),'utf8');
+    var signed;
+    if(useRequest){
+      signed=await withTimeout(provider.request({method:'signMessage',params:{message:encoded,display:'utf8'}}),45000,'request(signMessage)');
+    }else{
+      signed=await withTimeout(provider.signMessage(encoded,'utf8'),45000,'signMessage');
+    }
     var signature=sigToBase58(signed);
     if(signed&&signed.publicKey)address=signed.publicKey.toString();
     result={agentDid:AGENT,chainType:'solana',address:address,message:message,signature:signature,nonce:nonce};
@@ -86,9 +136,11 @@ el('sign').onclick=async function(){
     setStatus('BERHASIL. Ketuk Salin Hasil lalu tempel ke chat Muse segera (nonce 10 menit).',true);
   }catch(e){
     var detail=(e&&(e.message||e.code))?(e.message||'')+(e.code?' (kode '+e.code+')':''):String(e);
-    setStatus('Gagal/dibatalkan: '+detail+'. Coba ketuk tombol lagi; bila tetap gagal, kirim tangkapan layar pesan ini ke Muse.');
+    setStatus('Gagal/macet: '+detail+'. '+(useRequest?'Kirim tangkapan layar pesan ini ke Muse.':'Coba tombol Cadangan di bawah Langkah 2.'));
   }
-};
+}
+el('sign').onclick=function(){doSign(false);};
+el('signAlt').onclick=function(){doSign(true);};
 el('copy').onclick=async function(){
   if(!result){setStatus('Belum ada hasil tanda tangan.');return;}
   var text=JSON.stringify(result);
