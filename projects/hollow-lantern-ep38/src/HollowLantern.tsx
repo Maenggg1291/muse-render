@@ -714,11 +714,11 @@ const RulesScene: React.FC<{ frame: number; dur: number }> = ({ frame, dur }) =>
         <text x={0} y={-206} textAnchor="middle" fontFamily="Georgia,serif" fontSize={26} letterSpacing={1.8} fill="#33261a">ENDPAPER NOTES — M. VOSS</text>
         <line x1={-255} y1={-178} x2={255} y2={-178} stroke="#8a7a5c" strokeWidth={3} />
         {[
-          "Nov 1984 — Last padlock turned.",
-          "Charter still lists Slip 1 open.",
-          "Freeing a hull signals launch.",
-          "Stepping in oar water binds boot.",
-          "Light over well calls a passenger.",
+          "Jan 1978 — Last sitting entered.",
+          "Charter still lists sitting open.",
+          "Sitting still signals consent.",
+          "Speaking a name binds the sitter.",
+          "Amber glass calls a sitter.",
           "Do not answer the old watch.",
         ].map((line, i) => (
           <g key={i}>
@@ -843,7 +843,7 @@ const CertificateScene: React.FC<{ frame: number; dur: number }> = ({ frame, dur
       s={0.96}
       rot={2}
       title="HARROW COUNTY REGISTER"
-      lines={["LARK STREET STUDIO PARCEL", "RECLASSIFIED: DRY TIMBER ARCHIVE", "1908 ROWING CHARTER VACATED"]}
+      lines={["LARK STREET STUDIO PARCEL", "RECLASSIFIED: DAYLIGHT ARCHIVE", "1911 STUDIO CHARTER VACATED"]}
       stamp="SITTING UNEXPOSED"
       stampColor="#2f6630"
     />
